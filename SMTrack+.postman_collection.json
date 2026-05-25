@@ -1,0 +1,2848 @@
+{
+  "info": {
+    "_postman_id": "415a2624-50fd-4c1a-b0df-457d2fac9392",
+    "name": "SMTrack+",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "1380921",
+    "_collection_link": "https://go.postman.co/collection/1380921-415a2624-50fd-4c1a-b0df-457d2fac9392?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "image",
+                  "type": "file",
+                  "fileNotInWorkingDirectoryWarning": "This file isn't in your working directory. Teammates you share this request with won't be able to use this file. To make collaboration easier you can setup your working directory in Settings.",
+                  "filesNotInWorkingDirectory": [
+                    "/Users/tng-mac-01/Data/0_I_C8vAQFwAlRl5Uf.png"
+                  ],
+                  "src": "/Users/tng-mac-01/Data/61786062.jpeg"
+                },
+                {
+                  "key": "wardId",
+                  "value": "WID-DEVELOPMENT",
+                  "type": "text"
+                },
+                {
+                  "key": "username",
+                  "value": "test",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "1234",
+                  "type": "text"
+                },
+                {
+                  "key": "role",
+                  "value": "SUPER",
+                  "type": "text",
+                  "disabled": true
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{DEV_URL}}/auth/register",
+              "host": [
+                "{{DEV_URL}}"
+              ],
+              "path": [
+                "auth",
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.collectionVariables.set(\"TOKEN\", pm.response.json().data.token)"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"efangly\",\n  \"password\": \"2321\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/auth/login",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "RefreshToken",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IlVJRC01NWEzOGZiNi00NDAxLTQ0MTItYjk5ZC1lZWI3MGMxZDRiMDgiLCJuYW1lIjoi4Lic4Li54LmJ4LiU4Li54LmB4Lil4Lij4Liw4Lia4LiaIiwicm9sZSI6IlNVUEVSIiwiaG9zSWQiOiJISUQtREVWRUxPUE1FTlQiLCJ3YXJkSWQiOiJXSUQtREVWRUxPUE1FTlQiLCJpYXQiOjE3NTc2MDE1NjAsImV4cCI6MTc1ODIwNjM2MH0.FPjIAURx34L5AHi7T0HiH6GY6ho3BdUOG6FuBrUXMjE\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/auth/refresh",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "auth",
+                "refresh"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "ResetPassword",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"2321\",\n  \"oldPassword\" : \"1234\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{DEV_URL}}/auth/reset/:username",
+              "host": [
+                "{{DEV_URL}}"
+              ],
+              "path": [
+                "auth",
+                "reset",
+                ":username"
+              ],
+              "variable": [
+                {
+                  "key": "username",
+                  "value": "test"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Hospital",
+      "item": [
+        {
+          "name": "GetHospital",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/auth/hospital",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "auth",
+                "hospital"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CreateHospital",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "hosName",
+                  "value": "รพ.โคกศรีสุพรรณ",
+                  "type": "text"
+                },
+                {
+                  "key": "hosType",
+                  "value": "HOSPITAL",
+                  "type": "text",
+                  "uuid": "25c8729a-f253-4b9b-bc13-595e0917b394"
+                },
+                {
+                  "key": "id",
+                  "value": "HOS-3b15e1b8-785e-4932-8df0-2c1f41db8835",
+                  "type": "text",
+                  "uuid": "539a7d20-250f-4f6f-9663-7be641e9fbbb",
+                  "disabled": true
+                },
+                {
+                  "key": "hosAddress",
+                  "value": "เลขที่ 100 หมู่ที่ 13 ตำบลศิลา อำเภอเมือง จังหวัดขอนแก่น 40000",
+                  "type": "text",
+                  "uuid": "d78d63f1-93f7-4ed4-970d-f9ffbb4f4118",
+                  "disabled": true
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/auth/hospital",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "auth",
+                "hospital"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GetByHosId",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/auth/hospital/:id",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "auth",
+                "hospital",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1e2bded4-8afd-48a7-9169-6c7efad39b1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "UpdateHospital",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "image",
+                  "type": "file",
+                  "fileNotInWorkingDirectoryWarning": "This file isn't in your working directory. Teammates you share this request with won't be able to use this file. To make collaboration easier you can setup your working directory in Settings.",
+                  "filesNotInWorkingDirectory": [
+                    "/Users/tng-mac-01/Data/0_I_C8vAQFwAlRl5Uf.png"
+                  ],
+                  "src": "/Users/tng-mac-01/Downloads/img-8eea7a5e-a935-4ecd-aa9e-0671ff707259.jpg"
+                },
+                {
+                  "key": "hosName",
+                  "value": "testtttt",
+                  "type": "text",
+                  "disabled": true
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/auth/hospital/HOS-5c4b9f29-2b0f-4e19-9442-22c9a72b19df",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "auth",
+                "hospital",
+                "HOS-5c4b9f29-2b0f-4e19-9442-22c9a72b19df"
+              ],
+              "query": [
+                {
+                  "key": "image",
+                  "value": null,
+                  "type": "text",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DeleteHospital",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/auth/hospital/:id",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "auth",
+                "hospital",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "faf0f6f3-42d6-48ce-87e5-9bb6d99a83e3"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "User",
+      "item": [
+        {
+          "name": "GetUser",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/auth/user",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "auth",
+                "user"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DeleteUser",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/auth/user/UID-751a533a-9a9f-4110-b230-04e625f9035e",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "auth",
+                "user",
+                "UID-751a533a-9a9f-4110-b230-04e625f9035e"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "UpdateUser",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "image",
+                  "type": "file",
+                  "fileNotInWorkingDirectoryWarning": "This file isn't in your working directory. Teammates you share this request with won't be able to use this file. To make collaboration easier you can setup your working directory in Settings.",
+                  "filesNotInWorkingDirectory": [
+                    "/Users/tng-mac-01/Data/0_I_C8vAQFwAlRl5Uf.png"
+                  ],
+                  "src": "/Users/tng-mac-01/Data/61786062.jpeg"
+                },
+                {
+                  "key": "username",
+                  "value": "test",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "userLevel",
+                  "value": "ADMIN",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "displayName",
+                  "value": "test123",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "status",
+                  "value": "true",
+                  "type": "text",
+                  "uuid": "b196fc70-858a-4918-a1bf-b4a69bef2b02",
+                  "disabled": true
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/auth/user/:id",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "auth",
+                "user",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "UID-55a38fb6-4401-4412-b99d-eeb70c1d4b08"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GetUserById",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/auth/user/:id",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "auth",
+                "user",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "9d714c21-24ae-48b3-bbae-6184c955974b"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "UploadServer",
+      "item": [
+        {
+          "name": "https://drive.siamatic.dev/api/drive",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://drive.siamatic.dev/api/drive",
+              "protocol": "https",
+              "host": [
+                "drive",
+                "siamatic",
+                "dev"
+              ],
+              "path": [
+                "api",
+                "drive"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "https://drive.siamatic.dev/api/image/hospitals",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://drive.siamatic.dev/api/image/hospitals",
+              "protocol": "https",
+              "host": [
+                "drive",
+                "siamatic",
+                "dev"
+              ],
+              "path": [
+                "api",
+                "image",
+                "hospitals"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "https://drive.siamatic.dev/api/image",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "fileNotInWorkingDirectoryWarning": "This file isn't in your working directory. Teammates you share this request with won't be able to use this file. To make collaboration easier you can setup your working directory in Settings.",
+                  "filesNotInWorkingDirectory": [
+                    "/Users/tng-mac-01/Data/0_I_C8vAQFwAlRl5Uf.png"
+                  ],
+                  "src": "/Users/tng-mac-01/Data/0_I_C8vAQFwAlRl5Uf.png"
+                },
+                {
+                  "key": "path",
+                  "value": "devices",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://drive.siamatic.dev/api/image",
+              "protocol": "https",
+              "host": [
+                "drive",
+                "siamatic",
+                "dev"
+              ],
+              "path": [
+                "api",
+                "image"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "https://api.siamatic.co.th/tms/templog",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtY3VJZCI6IklUTS0xUC1MMDE2NS0wNTY1LTAwNCIsImlhdCI6MTczMDg3Nzg0NX0.J4S3E3qakwC7QxWC9fujvwMFZN0Z_kIy0Fmx5zYsGd4",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ttt\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.siamatic.co.th/tms/templog",
+              "protocol": "https",
+              "host": [
+                "api",
+                "siamatic",
+                "co",
+                "th"
+              ],
+              "path": [
+                "tms",
+                "templog"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Ward",
+      "item": [
+        {
+          "name": "GetWard",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/auth/ward",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "auth",
+                "ward"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GetWardById",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/auth/ward/92352f60-8818-483d-8734-1e2e8853a76d",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "auth",
+                "ward",
+                "92352f60-8818-483d-8734-1e2e8853a76d"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CreateWard",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"wardName\": \"รพ.โคกศรีสุพรรณ\",\n  \"hosId\": \"1d750244-4cd8-4907-a911-854dacce5a8f\",\n  \"type\": \"LEGACY\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/auth/ward",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "auth",
+                "ward"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "UpdateWard",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"wardName\": \"test123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/auth/ward/01ff1f89-a493-420a-927a-bf94be653572",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "auth",
+                "ward",
+                "01ff1f89-a493-420a-927a-bf94be653572"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DeleteWard",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/auth/ward/01ff1f89-a493-420a-927a-bf94be653572",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "auth",
+                "ward",
+                "01ff1f89-a493-420a-927a-bf94be653572"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Device",
+      "item": [
+        {
+          "name": "Probe",
+          "item": [
+            {
+              "name": "GetProbe",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{BASE_URL}}/devices/probe",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "devices",
+                    "probe"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "UpdateProbe",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"PT100\",\n  \"doorQty\": 1\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{BASE_URL}}/devices/probe/:id",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "devices",
+                    "probe",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "b9a0521b-5834-4241-a0df-86de76d3ea22"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "CreateProbe",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{BASE_URL}}/devices/probe",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "devices",
+                    "probe"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "GetSchedule",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{BASE_URL}}/devices/schedule",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "devices",
+                    "schedule"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Config",
+          "item": [
+            {
+              "name": "GetConfig",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{BASE_URL}}/devices/configs",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "devices",
+                    "configs"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "GetConfigById",
+              "protocolProfileBehavior": {
+                "disableBodyPruning": true
+              },
+              "request": {
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{BASE_URL}}/devices/configs/:id",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "devices",
+                    "configs",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "eTPV2-2P-L0168-0268-002"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "UpdateConfigs",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"dhcp\": true\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{BASE_URL}}/devices/configs/:id",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "devices",
+                    "configs",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "eTPV2-2P-L0168-0268-002"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "updateFirmware",
+              "request": {
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"firmware\": \"1.0.1\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{BASE_URL}}/devices/configs/:id",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "devices",
+                    "configs",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "eTPV2-2P-L0168-0268-001"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Adjust",
+          "item": [
+            {
+              "name": "AdjustProbe",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"PT100\",\n  \"doorQty\": 1\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{BASE_URL}}/devices/adjust/:id",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "devices",
+                    "adjust",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "b9a0521b-5834-4241-a0df-86de76d3ea22"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "AdjustConfig",
+              "request": {
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"dhcp\": true\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{BASE_URL}}/devices/adjust/:id",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "devices",
+                    "adjust",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "eTPV2-2P-L0168-0268-002"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "ChangeDeviceName",
+              "request": {
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"test1\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{BASE_URL}}/devices/changename/:id",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "devices",
+                    "changename",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "iTSV3-1P-L0167-0867-061"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "HistoryLogs",
+          "item": [
+            {
+              "name": "HistoryLog",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{BASE_URL}}/history/device?sn=eTPV2-2P-L0168-0268-002",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "history",
+                    "device"
+                  ],
+                  "query": [
+                    {
+                      "key": "sn",
+                      "value": "eTPV2-2P-L0168-0268-002"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "GetDevice",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/devices/device?page=1&perpage=10&ward=HID-DEVELOPMENT",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "devices",
+                "device"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "filter",
+                  "value": "เครื่องมือวิทย์",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "perpage",
+                  "value": "10"
+                },
+                {
+                  "key": "ward",
+                  "value": "HID-DEVELOPMENT"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CreateDevice",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"eTPV2-2P-L0168-0268-001\",\n  \"name\": \"เครื่องทดสอบ 1\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/devices/device",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "devices",
+                "device"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GetDeviceById",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": {\n    \"hospital\": \"HID-DEVELOPMENT\",\n    \"hospitalName\": \"Siamatic (DEV)\",\n    \"id\": \"eTPV1-1P-L0167-0267-001\",\n    \"name\": \"eTPV1-1P-L0167-0267-001\",\n    \"online\": false,\n    \"position\": \"- -\",\n    \"staticName\": \"DEVICE-d7c71177-0987-4f17-9e5e-2151c5c32f9d\",\n    \"status\": false,\n    \"ward\": \"WID-DEVELOPMENT\",\n    \"wardName\": \"DEV\",\n    \"probe\": [\n      {\n        \"channel\": \"1\",\n        \"createAt\": \"2025-03-12T02:52:49.158Z\",\n        \"doorAlarmTime\": null,\n        \"doorQty\": 1,\n        \"doorSound\": true,\n        \"firstDay\": \"OFF\",\n        \"firstTime\": \"0000\",\n        \"humiAdj\": 0,\n        \"humiMax\": 0,\n        \"humiMin\": 0,\n        \"id\": \"PID-02a05c00-5cb9-4343-99d3-699c6b63e44f\",\n        \"muteAlarmDuration\": null,\n        \"muteDoorAlarmDuration\": null,\n        \"name\": \"\",\n        \"notiDelay\": 0,\n        \"notiMobile\": true,\n        \"notiRepeat\": 1,\n        \"notiToNormal\": true,\n        \"position\": null,\n        \"secondDay\": \"OFF\",\n        \"secondTime\": \"0000\",\n        \"sn\": \"eTPV1-1P-L0167-0267-001\",\n        \"stampTime\": null,\n        \"tempAdj\": 0,\n        \"tempMax\": 0,\n        \"tempMin\": 0,\n        \"thirdDay\": \"OFF\",\n        \"thirdTime\": \"0000\",\n        \"type\": \"\",\n        \"updateAt\": \"2025-03-12T02:52:49.158Z\"\n      }\n    ]\n  },\n  \"message\": \"Request Successfully\",\n  \"success\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/devices/device/:id",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "devices",
+                "device",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "iTSV3-1P-L0167-0867-061"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DeleteDevice",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/devices/device/eTPV1-1P-L0167-0267-003",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "devices",
+                "device",
+                "eTPV1-1P-L0167-0267-003"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GetDashboard",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/dashboard/count",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "dashboard",
+                "count"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GetDeviceList",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{DEV_URL}}/devices/device/dashboard/device?filter=SCI.1",
+              "host": [
+                "{{DEV_URL}}"
+              ],
+              "path": [
+                "devices",
+                "device",
+                "dashboard",
+                "device"
+              ],
+              "query": [
+                {
+                  "key": "filter",
+                  "value": "SCI.1",
+                  "type": "text"
+                },
+                {
+                  "key": null,
+                  "value": "",
+                  "type": "text",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "UpdateDevice",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "hospital",
+                  "value": "HID-DEVELOPMENT",
+                  "type": "text",
+                  "uuid": "4794e193-ca1b-41b3-a85e-07f2c7283606",
+                  "disabled": true
+                },
+                {
+                  "key": "ward",
+                  "value": "WID-DEVELOPMENT",
+                  "type": "text",
+                  "uuid": "8f417818-0305-4c75-bec6-57dc88021a2a",
+                  "disabled": true
+                },
+                {
+                  "key": "location",
+                  "value": "-",
+                  "type": "text",
+                  "uuid": "7c3ca2a7-aafd-4452-9b3f-ebef6e1b562b",
+                  "disabled": true
+                },
+                {
+                  "key": "name",
+                  "value": "เครื่องทดสอบ 1",
+                  "type": "text",
+                  "uuid": "bd33ba3c-0ab5-4d52-8618-cf59b3599f03",
+                  "disabled": true
+                },
+                {
+                  "key": "position",
+                  "value": "-",
+                  "type": "text",
+                  "uuid": "82037bd8-92f2-4d8a-97ae-513a80bca1ef",
+                  "disabled": true
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "uuid": "ea2a53a2-e7fe-4007-9132-e1f9ed6ba749",
+                  "src": "/Users/tng-mac-01/Data/0_I_C8vAQFwAlRl5Uf.png"
+                },
+                {
+                  "key": "remark",
+                  "value": "-",
+                  "type": "text",
+                  "uuid": "4dc481e7-3bc3-4a77-ad03-dab2d0b578de",
+                  "disabled": true
+                },
+                {
+                  "key": "tag",
+                  "value": "-",
+                  "type": "text",
+                  "uuid": "fb838f9a-e59e-40bc-bfd7-cbbd3c5ece2c",
+                  "disabled": true
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/devices/device/:id",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "devices",
+                "device",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "eTPV2-2P-L0168-0268-001"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "ChangeDevice",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/devices/device/:id",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "devices",
+                "device",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "ChangeToken",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/device/change/token/:id",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "device",
+                "change",
+                "token",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "eTPV1-1P-L0167-0267-059"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Online",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/devices/online?hospital=HOS-ccfc713d-d54b-4168-8577-02d258101f3e",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "devices",
+                "online"
+              ],
+              "query": [
+                {
+                  "key": "hospital",
+                  "value": "HOS-ccfc713d-d54b-4168-8577-02d258101f3e"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Legacy",
+      "item": [
+        {
+          "name": "TempLog",
+          "item": [
+            {
+              "name": "CreateLog",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzbiI6IlRNUy0wMTciLCJ3YXJkIjoic29uZ2tobGEtcmFqYW5hZ2FyaW5kcmEiLCJob3NwaXRhbCI6InNvbmdraGxhLXJhamFuYWdhcmluZHJhIiwiaWF0IjoxNzM4NTU0MzAyfQ.jLvyrrZO1AkkPV09A4Um7hFjQt1RyLq4ngcNtQzOH3s",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"mcuId\": \"TMS-017\",\n  \"status\": \"00000111\",\n  \"tempValue\": -15.00,\n  \"realValue\": 15.00,\n  \"date\": \"2026-02-03\",\n  \"time\": \"15:12\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{BASE_URL}}/legacy/templog",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "legacy",
+                    "templog"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "GetNofitication",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{BASE_URL}}/legacy/templog/alert/notification?page=2&perpage=20",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "legacy",
+                    "templog",
+                    "alert",
+                    "notification"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "2"
+                    },
+                    {
+                      "key": "perpage",
+                      "value": "20"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "CreateNotification",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzbiI6IklUTS0xUC1MMDE2NS0wNTY1LTAwNyIsIndhcmQiOiJ0ZXN0IiwiaG9zcGl0YWwiOiJ0ZXN0IiwiaWF0IjoxNzM0Mjg2MjkzfQ.twdvINQbDHYVWM_rX8xiQpZw_zTVseSF9h3vO9RQ_Wg",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"mcuId\": \"ITM-1P-L0165-0565-007\",\n  \"status\": \"00000001\",\n  \"tempValue\": 25.73,\n  \"realValue\": 25.744,\n  \"date\": \"2024-12-22\",\n  \"time\": \"18:16\",\n  \"message\": \"ทดสอบแจ้งเตือนระบบ Line\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{BASE_URL}}/legacy/templog/alert/notification",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "legacy",
+                    "templog",
+                    "alert",
+                    "notification"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "DeleteLog",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "localhost:8080/legacy/templog/:id",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "legacy",
+                    "templog",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "676120dca5643e03e0cd5293"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "GetTemplogById",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{BASE_URL}}/legacy/templog/:sn",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "legacy",
+                    "templog",
+                    ":sn"
+                  ],
+                  "variable": [
+                    {
+                      "key": "sn",
+                      "value": "TMS-017"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Device",
+          "item": [
+            {
+              "name": "GetDevice",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{BASE_URL}}/legacy/device?page=1&perpage=10",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "legacy",
+                    "device"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1"
+                    },
+                    {
+                      "key": "ward",
+                      "value": "test",
+                      "disabled": true
+                    },
+                    {
+                      "key": "perpage",
+                      "value": "10"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "CreateDevice",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"ward\": \"33965d5b-5fba-4468-8c02-a84f93077105\",\n  \"wardName\": \"รพ.สตึก(Line)\",\n  \"hospital\": \"HOS-7ce5cdde-7ce7-43c4-8cae-09bf5c374048\",\n  \"hospitalName\": \"รพ.สตึก\",\n  \"sn\": \"ITM-1P-L0263-1163-022\",\n  \"name\": \"Stock 2\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{BASE_URL}}/legacy/device",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "legacy",
+                    "device"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "DeleteDevice",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{BASE_URL}}/legacy/device/:id",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "legacy",
+                    "device",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": ""
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "CountDashboard",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{BASE_URL}}/legacy/templog/dashboard/count",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "legacy",
+                    "templog",
+                    "dashboard",
+                    "count"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "GetDeviceById",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{BASE_URL}}/legacy/device/:id",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "legacy",
+                    "device",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "PTMS-2P-L0162-088"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "GetGraph",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{DEV_URL}}/legacy/graph?sn=TMS-005&filter=week",
+                  "host": [
+                    "{{DEV_URL}}"
+                  ],
+                  "path": [
+                    "legacy",
+                    "graph"
+                  ],
+                  "query": [
+                    {
+                      "key": "sn",
+                      "value": "TMS-005"
+                    },
+                    {
+                      "key": "filter",
+                      "value": "week"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "GetDeviceList",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{DEV_URL}}/legacy/device/devices/list",
+                  "host": [
+                    "{{DEV_URL}}"
+                  ],
+                  "path": [
+                    "legacy",
+                    "device",
+                    "devices",
+                    "list"
+                  ],
+                  "query": [
+                    {
+                      "key": "ward",
+                      "value": "test",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "UpdateDevice",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"ward\": \"7440a53b-c4cd-4e17-887e-95e313724ce3\",\n    \"hospital\": \"40c16109-4dfb-4046-8c9a-e08eaec5bbaa\",\n    \"wardName\": \"รพ.สิงหนคร\",\n    \"hospitalName\": \"รพ.สิงหนคร\",\n    \"serial\": \"TMS-001\",\n    \"name\": \"รพ.สิงหนคร\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{BASE_URL}}/legacy/device/541ea8e0-c12c-4de9-8b6f-991676a08814",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "legacy",
+                    "device",
+                    "541ea8e0-c12c-4de9-8b6f-991676a08814"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Backup",
+          "item": [
+            {
+              "name": "getBackup",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{BASE_URL}}/legacy/backup",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "legacy",
+                    "backup"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "deleteBackup",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{BASE_URL}}/legacy/backup/:id",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "legacy",
+                    "backup",
+                    ":id"
+                  ],
+                  "query": [
+                    {
+                      "key": "",
+                      "value": null,
+                      "type": "text",
+                      "disabled": true
+                    }
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "1"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Mobile",
+          "item": [
+            {
+              "name": "GetNotification",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{BASE_URL}}/legacy/mobile",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "legacy",
+                    "mobile"
+                  ],
+                  "query": [
+                    {
+                      "key": "device",
+                      "value": "ITM-1P-L0364-0864-28",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "GetDeviceByWard",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{BASE_URL}}/legacy/mobile/:ward",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "legacy",
+                    "mobile",
+                    ":ward"
+                  ],
+                  "variable": [
+                    {
+                      "key": "ward",
+                      "value": "c02c1af7-9215-454d-8e6e-ec9f6c8875ba"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "GetDeviceLegacy",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{BASE_URL}}/legacy/mobile/:ward",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "legacy",
+                    "mobile",
+                    ":ward"
+                  ],
+                  "variable": [
+                    {
+                      "key": "ward",
+                      "value": "d2ce61a7-dd29-4a0b-ad57-f5d3515feb0e"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "NotificationHistory",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/legacy/templog/history/notification",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "legacy",
+                "templog",
+                "history",
+                "notification"
+              ],
+              "query": [
+                {
+                  "key": "filter",
+                  "value": "2025-03-10",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GetBackup",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/legacy/backup",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "legacy",
+                "backup"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GetDaily",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/legacy/graph/:date",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "legacy",
+                "graph",
+                ":date"
+              ],
+              "variable": [
+                {
+                  "key": "date",
+                  "value": "2025-08-11"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Logday",
+      "item": [
+        {
+          "name": "CreateDevice",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firmware\": \"1.0.0\",\n  \"hospital\": \"HID-DEVELOPMENT\",\n  \"id\": \"eTPV1-1P-L0167-0267-002\",\n  \"name\": \"เครื่องทดสอบ2\",\n  \"remark\": \"\",\n  \"seq\": 2,\n  \"staticName\": \"f9578717-6ae5-4de5-a177-1ebd40b27b46\",\n  \"status\": false,\n  \"ward\": \"WID-DEVELOPMENT\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/log/device",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "log",
+                "device"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CreateLogDay",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzbiI6ImVUUFYxLTFQLUwwMTY3LTAyNjctMDU5IiwiaWF0IjoxNzQzMTgxMDQ4fQ.d2OVwfT5GinQasnhLK8LKAoOh53tDX3E3gZTDpoGv28",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"serial\": \"eTPV2-2P-L0168-0268-001\",\n  \"temp\": 12.00,\n  \"tempDisplay\": 8.00,\n  \"humidity\": 1.00,\n  \"humidityDisplay\": 0.00,\n  \"sendTime\": \"2025-03-05 08:00:33\",\n  \"plug\": true,\n  \"door1\": true,\n  \"door2\": true,\n  \"door3\": true,\n  \"internet\": true,\n  \"probe\": \"3\",\n  \"battery\": 100,\n  \"tempInternal\": 28.50,\n  \"extMemory\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/log/logday",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "log",
+                "logday"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GetGraph",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{DEV_URL}}/log/graph?sn=eTPV1-1P-L0167-0267-004&filter=week",
+              "host": [
+                "{{DEV_URL}}"
+              ],
+              "path": [
+                "log",
+                "graph"
+              ],
+              "query": [
+                {
+                  "key": "sn",
+                  "value": "eTPV1-1P-L0167-0267-004"
+                },
+                {
+                  "key": "filter",
+                  "value": "week"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "HistoryAdj",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{DEV_URL}}/log/device/history?sn=eTPV2-2P-L0168-0268-002",
+              "host": [
+                "{{DEV_URL}}"
+              ],
+              "path": [
+                "log",
+                "device",
+                "history"
+              ],
+              "query": [
+                {
+                  "key": "sn",
+                  "value": "eTPV2-2P-L0168-0268-002"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GetBackup",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"efangly\",\n  \"password\": \"2321\"\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/log/backup",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "log",
+                "backup"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Notification",
+      "item": [
+        {
+          "name": "GetNotification",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/log/notification",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "log",
+                "notification"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GetDashboard",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/log/notification/dashboard/count",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "log",
+                "notification",
+                "dashboard",
+                "count"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "SendNotification",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzbiI6ImVUUFYyLTJQLUwwMTY4LTAyNjgtMDAyIiwiaWF0IjoxNzQxODMxMDE5fQ.DOI9f58zc-nOvDUBiRD_SN5LccjTBA5L47YgZBeMZ6U",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"serial\": \"eTPV2-2P-L0168-0268-002\",\n  \"message\": \"AC/OFF\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/log/notification",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "log",
+                "notification"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "History",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/log/notification/history/filter?filter=2025-03-10",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "log",
+                "notification",
+                "history",
+                "filter"
+              ],
+              "query": [
+                {
+                  "key": "filter",
+                  "value": "2025-03-10"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Repair",
+      "item": [
+        {
+          "name": "GetRepair",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/devices/repair",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "devices",
+                "repair"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CreateRepair",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"seq\": 0,\r\n    \"devName\": \"6623c1b1-4ae9-4f5e-8260-f8c7e8b7d2c0\",\r\n    \"info\": \"DEV_ต้นเด้งๆ\",\r\n    \"info1\": \"normal\",\r\n    \"info2\": \"box, device\",\r\n    \"address\": \"Address\",\r\n    \"ward\": \"WID-DEVELOPMENT\",\r\n    \"detail\": \"details\",\r\n    \"phone\": \"0123456789\",\r\n    \"status\": \"1\",\r\n    \"warrantyStatus\": \"4\",\r\n    \"remark\": \"etc\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/devices/repair",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "devices",
+                "repair"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Warranty",
+      "item": [
+        {
+          "name": "GetWarranty",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/devices/warranty",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "devices",
+                "warranty"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CreateWarranty",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"devName\": \"b1b4944e-bafa-4f53-b785-0dfa45bbc84b\",\r\n    \"product\": \"eTPV\",\r\n    \"model\": \"eTPV\",\r\n    \"installDate\": \"2025-02-18\",\r\n    \"customerName\": \"test\",\r\n    \"customerAddress\": \"-\",\r\n    \"saleDepartment\": \"SCI1\",\r\n    \"invoice\": \"I1234\",\r\n    \"expire\": \"2026-02-19\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/devices/warranty",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "devices",
+                "warranty"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Mobile",
+      "item": [
+        {
+          "name": "GetDevice",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/log/mobile/:ward",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "log",
+                "mobile",
+                ":ward"
+              ],
+              "variable": [
+                {
+                  "key": "ward",
+                  "value": "WID-2e4cfe79-f3f3-4117-a385-f6c969e8846e"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Notification",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/log/mobile",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "log",
+                "mobile"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Upload",
+      "item": [
+        {
+          "name": "UploadFirmware",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "uuid": "a8efe05a-30d8-48f5-8b56-62e6a0736dfe",
+                  "src": "/Users/tng-mac-01/Desktop/i-TeMSv2.0.0.bin"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://drive.siamatic.co.th/api/drive",
+              "protocol": "https",
+              "host": [
+                "drive",
+                "siamatic",
+                "co",
+                "th"
+              ],
+              "path": [
+                "api",
+                "drive"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GetFirmware",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://drive.siamatic.co.th/api/drive",
+              "protocol": "https",
+              "host": [
+                "drive",
+                "siamatic",
+                "co",
+                "th"
+              ],
+              "path": [
+                "api",
+                "drive"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DeleteFile",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "https://drive.siamatic.co.th/api/drive/:id",
+              "protocol": "https",
+              "host": [
+                "drive",
+                "siamatic",
+                "co",
+                "th"
+              ],
+              "path": [
+                "api",
+                "drive",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1743050200211-473953286.bin"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DeleteDeviceImage",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "https://drive.siamatic.co.th/api/image/user/img-9b4f5c71-2de0-4dc5-83b2-91a6bd003c9c.png",
+              "protocol": "https",
+              "host": [
+                "drive",
+                "siamatic",
+                "co",
+                "th"
+              ],
+              "path": [
+                "api",
+                "image",
+                "user",
+                "img-9b4f5c71-2de0-4dc5-83b2-91a6bd003c9c.png"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "UploadCSV",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "uuid": "76b277dd-9437-4f31-b580-4598dd86cedf",
+                  "src": "/Users/tng-mac-01/Documents/1.csv"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://drive.siamatic.co.th/api/csv",
+              "protocol": "https",
+              "host": [
+                "drive",
+                "siamatic",
+                "co",
+                "th"
+              ],
+              "path": [
+                "api",
+                "csv"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GetCSV",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://drive.siamatic.co.th/api/csv",
+              "protocol": "https",
+              "host": [
+                "drive",
+                "siamatic",
+                "co",
+                "th"
+              ],
+              "path": [
+                "api",
+                "csv"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DeleteCSV",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "localhost:3000/api/csv/:filename",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "csv",
+                ":filename"
+              ],
+              "variable": [
+                {
+                  "key": "filename",
+                  "value": "data-1746677960789.csv"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Monitor",
+      "item": [
+        {
+          "name": "GetEvent",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "localhost:3000/event",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "event"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CreateEvent",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"log\": 11685,\n  \"notification\": 60,\n  \"date\": \"2025-08-10\",\n  \"tag\": \"SMTRACK\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://monitor-api.siamatic.dev/event",
+              "protocol": "https",
+              "host": [
+                "monitor-api",
+                "siamatic",
+                "dev"
+              ],
+              "path": [
+                "event"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GetDevice",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var template = `",
+                  "<style type=\"text/css\">",
+                  "    .tftable {font-size:14px;color:#333333;width:100%;border-width: 1px;border-color: #87ceeb;border-collapse: collapse;}",
+                  "    .tftable th {font-size:18px;background-color:#87ceeb;border-width: 1px;padding: 8px;border-style: solid;border-color: #87ceeb;text-align:left;}",
+                  "    .tftable tr {background-color:#ffffff;}",
+                  "    .tftable td {font-size:14px;border-width: 1px;padding: 8px;border-style: solid;border-color: #87ceeb;}",
+                  "    .tftable tr:hover {background-color:#e0ffff;}",
+                  "</style>",
+                  "",
+                  "<table class=\"tftable\" border=\"1\">",
+                  "    <tr>",
+                  "        <th>ID</th>",
+                  "        <th>Ward</th>",
+                  "        <th>Ward Name</th>",
+                  "        <th>Hospital</th>",
+                  "        <th>Hospital Name</th>",
+                  "        <th>SN</th>",
+                  "        <th>Seq</th>",
+                  "        <th>Name</th>",
+                  "        <th>Last Insert</th>",
+                  "        <th>Last Temp</th>",
+                  "        <th>Last Notification</th>",
+                  "        <th>Door</th>",
+                  "        <th>Plug</th>",
+                  "        <th>IP</th>",
+                  "        <th>Created At</th>",
+                  "        <th>Updated At</th>",
+                  "    </tr>",
+                  "    ",
+                  "    {{#each response.data}}",
+                  "        <tr>",
+                  "            <td>{{id}}</td>",
+                  "            <td>{{ward}}</td>",
+                  "            <td>{{wardName}}</td>",
+                  "            <td>{{hospital}}</td>",
+                  "            <td>{{hospitalName}}</td>",
+                  "            <td>{{sn}}</td>",
+                  "            <td>{{seq}}</td>",
+                  "            <td>{{name}}</td>",
+                  "            <td>{{lastInsert}}</td>",
+                  "            <td>{{lastTemp}}</td>",
+                  "            <td>{{lastNotification}}</td>",
+                  "            <td>{{door}}</td>",
+                  "            <td>{{plug}}</td>",
+                  "            <td>{{ip}}</td>",
+                  "            <td>{{createdAt}}</td>",
+                  "            <td>{{updatedAt}}</td>",
+                  "        </tr>",
+                  "    {{/each}}",
+                  "</table>",
+                  "`;",
+                  "",
+                  "function constructVisualizerPayload() {",
+                  "    return { response: pm.response.json() }",
+                  "}",
+                  "",
+                  "pm.visualizer.set(template, constructVisualizerPayload());"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://monitor-api.siamatic.dev/device",
+              "protocol": "https",
+              "host": [
+                "monitor-api",
+                "siamatic",
+                "dev"
+              ],
+              "path": [
+                "device"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GetLegacyEvent",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://monitor-api.siamatic.dev/legacy",
+              "protocol": "https",
+              "host": [
+                "monitor-api",
+                "siamatic",
+                "dev"
+              ],
+              "path": [
+                "legacy"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CreateDevice",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        },
+        {
+          "name": "TEST",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{TOKEN}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "TOKEN",
+      "value": "test"
+    },
+    {
+      "key": "BASE_URL",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "DEV_URL",
+      "value": "http://localhost:8080"
+    }
+  ]
+}
