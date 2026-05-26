@@ -137,32 +137,34 @@ class _WebviewWidgetState extends State<WebviewWidget> {
       );
     }
 
-    return WebViewWidget(controller: _controller);
+    return SafeArea(child: WebViewWidget(controller: _controller));
   }
 
   Widget _buildErrorWidget() {
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(16.0),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            const Icon(Icons.error_outline, size: 64, color: Colors.red),
-            const SizedBox(height: 16),
-            const Text('Failed to load page', style: TextStyle(fontSize: 18,fontWeight: FontWeight.bold)),
-            const SizedBox(height: 8),
-            if (errorMessage != null)
-              Text(errorMessage!, textAlign: TextAlign.center, style: const TextStyle(fontSize: 14, color: Colors.grey)),
-            const SizedBox(height: 16),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                ElevatedButton.icon(onPressed: _reload, icon: const Icon(Icons.refresh), label: const Text('Retry')),
-                const SizedBox(width: 16),
-                TextButton(onPressed: () => Navigator.pop(context), child: const Text('Go Back')),
-              ],
-            ),
-          ],
+        child: SafeArea(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const Icon(Icons.error_outline, size: 64, color: Colors.red),
+              const SizedBox(height: 16),
+              const Text('Failed to load page', style: TextStyle(fontSize: 18,fontWeight: FontWeight.bold)),
+              const SizedBox(height: 8),
+              if (errorMessage != null)
+                Text(errorMessage!, textAlign: TextAlign.center, style: const TextStyle(fontSize: 14, color: Colors.grey)),
+              const SizedBox(height: 16),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  ElevatedButton.icon(onPressed: _reload, icon: const Icon(Icons.refresh), label: const Text('Retry')),
+                  const SizedBox(width: 16),
+                  TextButton(onPressed: () => Navigator.pop(context), child: const Text('Go Back')),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );

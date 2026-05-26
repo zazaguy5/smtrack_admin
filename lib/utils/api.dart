@@ -116,6 +116,25 @@ class Api {
     }
   }
 
+  Future<bool> register(String username, String password, String display) async {
+    try {
+      final Response response = await _dio.post('/auth/register', data: {
+        'username': username,
+        'password': password,
+        'display': display,
+        'wardId': 'WID-GUEST',
+      });
+      if (response.statusCode == 201) {
+        return true;
+      } else {
+        throw Exception('Failed to register');
+      }
+    } on DioException catch (error) {
+      if (kDebugMode) print(error.message);
+      throw Exception(error);
+    }
+  }
+
   Future<List<DeviceInfo>> getDevice(String ward) async {
     try {
       final Response response = await _dio.get('/log/mobile/$ward', options: Options(validateStatus: (_) => true));

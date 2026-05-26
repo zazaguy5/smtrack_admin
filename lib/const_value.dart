@@ -9,6 +9,7 @@ const secondaryColor = Color.fromRGBO(0, 191, 99, 1);
 const textColor1 = Color.fromRGBO(84, 84, 84, 1);
 const boxColorDark = Color.fromARGB(255, 124, 124, 124);
 const secColorDarkSub = Color.fromARGB(255, 133, 177, 255);
+const orangeColor = Color.fromRGBO(248, 194, 129, 1);
 
 const appVersion = '1.0.1';
 

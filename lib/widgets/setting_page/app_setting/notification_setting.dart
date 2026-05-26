@@ -57,6 +57,8 @@ class _NotificationSettingState extends State<NotificationSetting> {
                 ),
                 ElevatedButton.icon(
                   onPressed: () async {
+                    loadingWidget(context);
+
                     final payload = Probe(
                       notiToNormal: state.temEntryNoti,
                       notiMobile: state.isNotification,
@@ -72,11 +74,17 @@ class _NotificationSettingState extends State<NotificationSetting> {
                     try {
                       final result = await api.updateProbe(widget.probe.id!, payload);
                       if (result) {
-                        if (context.mounted) ShowSnackbar.snackbar(ContentType.success, "บันทึกข้อมูลสำเร็จ", "บันทึกข้อมูลสำเร็จ");
+                        if (context.mounted) {
+                          Navigator.pop(context);
+                          ShowSnackbar.snackbar(ContentType.success, "บันทึกข้อมูลสำเร็จ", "บันทึกข้อมูลสำเร็จ");
+                        }
                       }
                     } on Exception catch (e) {
                       if (kDebugMode) print(e);
-                      if (context.mounted) ShowSnackbar.snackbar(ContentType.failure, "เกิดข้อผิดพลาด", "ไม่สามารถบันทึกข้อมูลได้");
+                      if (context.mounted) {
+                        Navigator.pop(context);
+                        ShowSnackbar.snackbar(ContentType.failure, "เกิดข้อผิดพลาด", "ไม่สามารถบันทึกข้อมูลได้");
+                      }
                     }
                   },
                   icon: const Icon(Icons.save, color: Colors.white, size: 22),

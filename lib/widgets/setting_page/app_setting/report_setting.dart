@@ -15,16 +15,18 @@ class ReportSetting extends StatefulWidget {
 }
 
 class _ReportSettingState extends State<ReportSetting> {
-  bool firstDay = false;
-  bool secondDay = false;
-  bool thirdDay = false;
+  bool firstTime = false;
+  bool secondTime = false;
+  bool thirdTime = false;
 
   @override
   void initState() {
     super.initState();
     final p = widget.probe;
     final isDairyNoti = p.firstDay == "ALL" && p.secondDay == "ALL" && p.thirdDay == "ALL";
-    firstDay = p.firstDay != "OFF";
+    firstTime = p.firstTime != "OFF";
+    secondTime = p.secondTime != "OFF";
+    thirdTime = p.thirdTime != "OFF";
 
     TimeOfDay? parseTime(String? t) {
       if (t == null || t.toUpperCase() == "OFF" || t.isEmpty) return null;
@@ -125,12 +127,12 @@ class _ReportSettingState extends State<ReportSetting> {
                   context,
                   label: 'เวลาที่หนึ่ง',
                   time: state.firstTime,
-                  isSwitch: firstDay,
+                  isSwitch: firstTime,
                   onChanged: (picked) => context.read<ProbeSettingBloc>().add(SetValues(firstTime: picked)),
                   onSwichted: (value) {
                     setState(() {
-                      firstDay = value;
-                      print("is First day: $firstDay");
+                      firstTime = value;
+                      print("is First time: $firstTime");
                     });
                   },
                 ),
@@ -139,12 +141,12 @@ class _ReportSettingState extends State<ReportSetting> {
                   context,
                   label: 'เวลาที่สอง',
                   time: state.secondTime,
-                  isSwitch: secondDay,
+                  isSwitch: secondTime,
                   onChanged: (picked) => context.read<ProbeSettingBloc>().add(SetValues(secondTime: picked)),
                   onSwichted: (value) {
                     setState(() {
-                      secondDay = value;
-                      print("is second day: $secondDay");
+                      secondTime = value;
+                      print("is second time: $secondTime");
                     });
                   },
                 ),
@@ -153,12 +155,12 @@ class _ReportSettingState extends State<ReportSetting> {
                   context,
                   label: 'เวลาที่สาม',
                   time: state.thirdTime,
-                  isSwitch: thirdDay,
+                  isSwitch: thirdTime,
                   onChanged: (picked) => context.read<ProbeSettingBloc>().add(SetValues(thirdTime: picked)),
                   onSwichted: (value) {
                     setState(() {
-                      thirdDay = value;
-                      print("is third day: $thirdDay");
+                      thirdTime = value;
+                      print("is third time: $thirdTime");
                     });
                   },
                 ),
@@ -227,7 +229,7 @@ class _ReportSettingState extends State<ReportSetting> {
           ),
           const SizedBox(width: 8),
           SizedBox(
-            width: 100,
+            width: 90,
             child: Align(
               alignment: Alignment.centerRight,
               child: isSwitch? timePicker(context, time, onChanged) : Text('-', style: TextStyle(color: Colors.grey.shade400, fontSize: 18, fontWeight: FontWeight.w500)),

@@ -20,111 +20,155 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-  late CustomPopupMenuItem? _selectedItem;
 
-  @override
-  void initState() {
-    super.initState();
-    _selectedItem = widget.selectedItem;
+  void _showSettingsSheet(BuildContext context) {
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: Colors.white,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (_) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 8),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: 36, height: 4,
+                margin: const EdgeInsets.only(bottom: 12),
+                decoration: BoxDecoration(color: Colors.grey.shade300, borderRadius: BorderRadius.circular(99)),
+              ),
+              _sheetItem(
+                context,
+                icon: Icons.privacy_tip_outlined,
+                title: 'นโยบายความเป็นส่วนตัว',
+                iconColor: primaryColor,
+                onTap: () {
+                  Navigator.pop(context);
+                  Navigator.push(context, MaterialPageRoute(
+                    builder: (_) => WebviewWidget(url: 'https://siamatic.co.th/privacy-policy', title: 'นโยบายความเป็นส่วนตัว'),
+                  ));
+                },
+              ),
+              _sheetItem(
+                context,
+                icon: Icons.info_outline_rounded,
+                title: 'ข้อกำหนดและเงื่อนไข',
+                iconColor: primaryColor,
+                onTap: () {
+                  Navigator.pop(context);
+                  Navigator.push(context, MaterialPageRoute(
+                    builder: (_) => WebviewWidget(url: 'https://siamatic.co.th/terms-conditions', title: 'ข้อกำหนดและเงื่อนไข'),
+                  ));
+                },
+              ),
+              const Divider(height: 8, indent: 16, endIndent: 16),
+              _sheetItem(
+                context,
+                icon: Icons.logout_rounded,
+                title: 'ออกจากระบบ',
+                iconColor: Colors.redAccent,
+                titleColor: Colors.redAccent,
+                onTap: () {
+                  Navigator.pop(context);
+                  final configStorage = ConfigStorage();
+                  showDialogConfirm(
+                    context, 'ออกจากระบบ', 'ท่านต้องการออกจากระบบหรือไม่?',
+                    () async {
+                      loadingWidget(context);
+                      await configStorage.clearTokens();
+                      if (context.mounted) {
+                        context.read<UsersBloc>().add(RemoveUser());
+                        context.read<DevicesBloc>().add(ClearDevices());
+                        Navigator.of(context).pop();
+                        Navigator.pushNamedAndRemoveUntil(context, custom_route.Route.login, (route) => false);
+                      }
+                    },
+                    primaryColor, const Color.fromARGB(255, 170, 168, 168),
+                  );
+                },
+              ),
+              const SizedBox(height: 8),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _sheetItem(BuildContext context, {
+    required IconData icon,
+    required String title,
+    required VoidCallback onTap,
+    Color? iconColor,
+    Color? titleColor,
+  }) {
+    return ListTile(
+      onTap: onTap,
+      leading: Container(
+        width: 38, height: 38,
+        decoration: BoxDecoration(
+          color: (iconColor ?? primaryColor).withValues(alpha: 0.1),
+          borderRadius: BorderRadius.circular(10),
+        ),
+        child: Icon(icon, color: iconColor ?? primaryColor, size: 20),
+      ),
+      title: Text(
+        title,
+        style: TextStyle(fontSize: 15, fontWeight: FontWeight.w500, color: titleColor ?? const Color(0xFF2C2C2C)),
+      ),
+      trailing: Icon(Icons.chevron_right_rounded, color: Colors.grey.shade400, size: 20),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     final screenSize = MediaQuery.of(context).size;
     return Scaffold(
+      backgroundColor: const Color(0xFFF4F6FB),
       body: SafeArea(
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+
+            // ── Header ──
             Container(
               width: screenSize.width,
-              height: 90,
-              decoration: BoxDecoration(borderRadius: BorderRadius.only(bottomLeft: Radius.circular(10), bottomRight: Radius.circular(10)), color: primaryColor),
-              child: SafeArea(
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [ TitleName(), BlocBuilder<UsersBloc, UsersState>(
-                    builder: (context, state) {
-                      return PopupMenuButton<CustomPopupMenuItem>(
-                        initialValue: _selectedItem,
-                        color: Colors.white,
-                        constraints: BoxConstraints.tightFor(width: 220, height: 200),
-                        itemBuilder: (BuildContext context) {
-                          return <PopupMenuEntry<CustomPopupMenuItem>>[
-                            CustomCustomPopupMenuItem(
-                              value: CustomPopupMenuItem( 
-                                title: 'นโยบายความเป็นส่วนตัว',
-                                icon: Icons.privacy_tip,
-                                onTap: () {
-                                  Navigator.pop(context);
-                                  Navigator.push(context, MaterialPageRoute(builder: (context) => WebviewWidget(url: 'https://siamatic.co.th/privacy-policy', title: 'นโยบายความเป็นส่วนตัว'),));
-                                },
-                              ),
-                            ),
-                            CustomCustomPopupMenuItem(
-                              value: CustomPopupMenuItem(
-                                title: 'ข้อกำหนดและเงื่อนไข',
-                                icon: Icons.info,
-                                onTap: () {
-                                  Navigator.pop(context);
-                                  Navigator.push(context, MaterialPageRoute(builder: (context) => WebviewWidget(url: 'https://siamatic.co.th/terms-conditions', title: 'ข้อกำหนดและเงื่อนไข'),));
-                                },
-                              ),
-                            ),
-                            CustomCustomPopupMenuItem(
-                              value: CustomPopupMenuItem(
-                                title: 'ออกจากระบบ',
-                                icon: Icons.logout,
-                                onTap: () {
-                                  final configStorage = ConfigStorage();
-                      
-                                  showDialogConfirm(context, 'ออกจากระบบ', 'ท่านต้องการออกจากระบบหรือไม่?', () async {
-                                    loadingWidget(context);
-                              
-                                    // ออกจากระบบไปหน้าเข้าสู่ระบบ
-                                    await configStorage.clearTokens();
-                                    if (context.mounted) {
-                                      context.read<UsersBloc>().add(RemoveUser());
-                                      context.read<DevicesBloc>().add(ClearDevices());
-                                      Navigator.of(context).pop();
-                                      Navigator.pushNamedAndRemoveUntil(context, custom_route.Route.login, (route) => false);
-                                    } 
-                                    }, Colors.red, Colors.blue
-                                  );
-                                }
-                              ),
-                            ),
-                          ];
-                        },
-                        child: Padding(
-                          padding: const EdgeInsets.only(right: 8.0),
-                          child: Icon(Icons.settings, color: Colors.white, size: 30),
-                        ),
-                      );
-                    },
-                  )],
-                ),
+              height: 64,
+              color: primaryColor,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  const TitleName(),
+                  IconButton(
+                    onPressed: () => _showSettingsSheet(context),
+                    icon: const Icon(Icons.settings_rounded, color: Colors.white, size: 26),
+                    padding: const EdgeInsets.only(right: 8),
+                  ),
+                ],
               ),
             ),
-            //AppbarCustom(title: "หน้าหลัก", action: true),
 
-            Padding(
-              padding: const EdgeInsetsGeometry.symmetric(horizontal: 10), 
+            // ── Content ──
+            Expanded(
               child: SingleChildScrollView(
+                padding: const EdgeInsets.symmetric(horizontal: 10),
                 child: Column(
-                  mainAxisAlignment: MainAxisAlignment.start,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    SelectDropdown(),
                     const SizedBox(height: 10),
-                    Text("รายการเครื่องทั้งหมด", style: TextStyle(fontSize: 18, color: textColor1, fontWeight: FontWeight.bold)),
+                    const SelectDropdown(),
                     const SizedBox(height: 10),
-
+                    Text(
+                      'รายการเครื่องทั้งหมด',
+                      style: TextStyle(fontSize: 18, color: textColor1, fontWeight: FontWeight.bold),
+                    ),
+                    const SizedBox(height: 10),
                     SizedBox(
-                      height: MediaQuery.of(context).size.height * 0.5,
-                      child: const DeviceLists()
+                      height: screenSize.height * 0.5,
+                      child: const DeviceLists(),
                     ),
                   ],
                 ),

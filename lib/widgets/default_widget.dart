@@ -169,3 +169,18 @@ class CustomSwitch extends StatelessWidget {
     );
   }
 }
+
+Widget normalTextFormField({required String hintText, required TextEditingController controller, required TextInputType keyboardType, required FocusNode focus, required Color hintColor}) {
+  return TextFormField(
+    style: TextStyle(color: Colors.black),
+    focusNode: focus,
+    controller: controller,
+    keyboardType: keyboardType,
+    decoration: InputDecoration(
+      hintText: hintText,
+      hintStyle: TextStyle(color: hintColor),
+      border: OutlineInputBorder(borderRadius: BorderRadius.circular(20)),
+      focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(20), borderSide: BorderSide(color: orangeColor)),
+    ),
+  );
+}

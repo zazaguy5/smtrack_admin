@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:awesome_snackbar_content/awesome_snackbar_content.dart';
+import 'package:smtrack_admin/const_value.dart';
 import 'package:smtrack_admin/widgets/default_widget.dart';
 import 'package:smtrack_admin/utils/snackbar.dart';
 import 'package:smtrack_admin/utils/api.dart';
@@ -136,11 +137,11 @@ class _InputFormState extends State<LoginForm> {
               GestureDetector(
                 onTap: login,
                 child: Container(
-                  width: 150,
+                  width: 180,
                   height: 50,
                   decoration: BoxDecoration(
-                    color: Colors.blue,
-                    borderRadius: BorderRadius.circular(20),
+                    color: primaryColor.withValues(alpha: 0.8),
+                    borderRadius: BorderRadius.circular(10),
                     boxShadow: [BoxShadow(color: Color.fromRGBO(181, 181, 181, 0.5), blurRadius: 4,offset: Offset(4, 8)),
                     ],
                   ),

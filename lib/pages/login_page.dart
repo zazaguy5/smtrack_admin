@@ -1,6 +1,8 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:smtrack_admin/const_value.dart';
+import 'package:smtrack_admin/pages/register_page.dart';
+import 'package:smtrack_admin/widgets/app_version.dart';
 import 'package:smtrack_admin/widgets/login_page/input.dart';
 
 class LoginPage extends StatelessWidget {
@@ -8,6 +10,9 @@ class LoginPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final screenHeight = MediaQuery.of(context).size.height;
+    final screenWidth = MediaQuery.of(context).size.width;
+
     return Scaffold(
       body: SafeArea(
         child: LayoutBuilder(
@@ -19,68 +24,70 @@ class LoginPage extends StatelessWidget {
                 child: IntrinsicHeight(
                   child: Column(
                     children: [
-                      // ส่วนหัว
-                      Container(
-                        height: MediaQuery.of(context).size.height * 0.30,
-                        width: double.infinity,
-                        decoration: BoxDecoration(
-                          gradient: LinearGradient(
-                            begin: Alignment.topCenter,
-                            end: Alignment.bottomCenter,
-                            colors: [primaryColor, const Color.fromARGB(255, 139, 180, 255)],
-                          ),
-                          borderRadius: const BorderRadius.only(
-                            bottomLeft: Radius.circular(10),
-                            bottomRight: Radius.circular(10),
-                          ),
-                        ),
-                        child: Padding(
-                          padding: const EdgeInsets.only(top: 70, left: 40),
+                      // ── Header ──
+                      ClipPath(
+                        clipper: _HeaderClipper(),
+                        child: Container(
+                          height: screenHeight * 0.30,
+                          width: double.infinity,
+                          color: primaryColor,
                           child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              Text('เข้าสู่ระบบ', style: Theme.of(context).textTheme.headlineLarge!.copyWith(color: Colors.white, fontWeight: FontWeight.w700)),
-                              const SizedBox(height: 20),
-                              Text('กรุณาเข้าสู่ระบบเพื่อดำเนินการต่อ', style: Theme.of(context).textTheme.titleMedium!.copyWith(color: Colors.white)),
+                              Container(
+                                width: 64,
+                                height: 64,
+                                decoration: BoxDecoration(
+                                  color: Colors.white.withValues(alpha: 0.15),
+                                  shape: BoxShape.circle,
+                                  border: Border.all(color: Colors.white.withValues(alpha: 0.4), width: 1.5),
+                                ),
+                                child: const Icon(Icons.thermostat_rounded, color: Colors.white, size: 34),
+                              ),
+                              const SizedBox(height: 14),
+                              const Text(
+                                'SMTrack Admin',
+                                style: TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.w700, letterSpacing: 0.4),
+                              ),
+                              const SizedBox(height: 6),
+                              Text(
+                                'ระบบติดตามอุณหภูมิตู้เก็บยา',
+                                style: TextStyle(color: Colors.white.withValues(alpha: 0.8), fontSize: 13),
+                              ),
                             ],
                           ),
                         ),
                       ),
 
-                      // ฟอร์ม
+                      // ── Form Card ──
                       Container(
-                        padding: const EdgeInsets.all(25),
-                        margin: const EdgeInsets.symmetric(vertical: 30),
-                        width: math.min(400, MediaQuery.of(context).size.width * 0.9),
+                        padding: const EdgeInsets.all(24),
+                        margin: const EdgeInsets.symmetric(vertical: 28, horizontal: 24),
+                        width: math.min(400, screenWidth * 0.9),
                         decoration: BoxDecoration(
                           color: Colors.white,
-                          borderRadius: BorderRadius.circular(10),
+                          borderRadius: BorderRadius.circular(16),
                           boxShadow: [
-                            BoxShadow(
-                              color: Color.fromRGBO(181, 181, 181, 0.5), 
-                              blurRadius: 4, 
-                              offset: Offset(4, 8)
-                            ), 
-                            BoxShadow(
-                              color: Color.fromRGBO(181, 181, 181, 0.5), 
-                              blurRadius: 2, 
-                              offset: Offset(-4, 8)
-                            )
+                            BoxShadow(color: Colors.black.withValues(alpha: 0.06), blurRadius: 16, offset: const Offset(0, 6)),
                           ],
                         ),
                         child: const LoginForm(),
                       ),
 
-                      const Spacer(), // ดัน footer ไปด้านล่าง
-                      // ลิงก์ + เวอร์ชัน
-                      Column(
+                      // ── Register ──
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Text('Version: 1.0.1', style: TextStyle(color: Color.fromRGBO(81, 112, 255, 1), fontSize: 16, fontWeight: FontWeight.w400)),
-                          const SizedBox(height: 6),
-                          Text('ลิขสิทธิ์โดย R&D Development ปี 2026 ', style: TextStyle(color: textColor1, fontSize: 14, fontWeight: FontWeight.w400, fontFamily: 'Roboto')),
-                          const SizedBox(height: 20),
+                          Text('ยังไม่มีบัญชี?', style: Theme.of(context).textTheme.labelLarge!.copyWith(color: textColor1)),
+                          GestureDetector(
+                            onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => RegisterPage())),
+                            child: Text(' สร้างบัญชี', style: TextStyle(fontSize: 14, color: orangeColor, fontWeight: FontWeight.w600)),
+                          ),
                         ],
                       ),
+
+                      const Spacer(),
+                      AppVersion(),
                     ],
                   ),
                 ),
@@ -91,4 +98,22 @@ class LoginPage extends StatelessWidget {
       ),
     );
   }
+}
+
+class _HeaderClipper extends CustomClipper<Path> {
+  @override
+  Path getClip(Size size) {
+    final path = Path();
+    path.lineTo(0, size.height - 40);
+    path.quadraticBezierTo(
+      size.width / 2, size.height + 30, // control point โค้งลง
+      size.width, size.height - 40,
+    );
+    path.lineTo(size.width, 0);
+    path.close();
+    return path;
+  }
+
+  @override
+  bool shouldReclip(_HeaderClipper old) => false;
 }
