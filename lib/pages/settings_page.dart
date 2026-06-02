@@ -6,7 +6,7 @@ import 'package:smtrack_admin/utils/api.dart';
 import 'package:smtrack_admin/utils/snackbar.dart';
 import 'package:smtrack_admin/widgets/appbar_custom.dart';
 import 'package:smtrack_admin/widgets/default_widget.dart';
-import 'package:smtrack_admin/widgets/setting_page/adjust_value_widget.dart';
+import 'package:smtrack_admin/widgets/setting_page/adjust_value_logic.dart';
 import 'package:smtrack_admin/widgets/setting_page/app_setting/notification_setting.dart';
 import 'package:smtrack_admin/widgets/setting_page/app_setting/report_setting.dart';
 import 'package:awesome_snackbar_content/awesome_snackbar_content.dart';
@@ -56,17 +56,7 @@ class _SettingsPageState extends State<SettingsPage> {
               return Center(child: Text("ไม่มีข้อมูล"));
             }
       
-            final probes = snapshot.data!.probe!.map((p) => Probe(
-              id: p.id,
-              sn: p.sn,
-              firstDay: p.firstDay, firstTime: p.firstTime,
-              secondDay: p.secondDay, secondTime: p.secondTime,
-              thirdDay: p.thirdDay, thirdTime: p.thirdTime,
-              humiAdj: p.humiAdj, humiMax: p.humiMax, humiMin: p.humiMin,
-              tempAdj: p.tempAdj, tempMax: p.tempMax, tempMin: p.tempMin,
-              notiDelay: p.notiDelay, notiMobile: p.notiMobile,
-              notiRepeat: p.notiRepeat, notiToNormal: p.notiToNormal,
-            )).toList();
+            final probes = snapshot.data!.probe;
             final tabs = snapshot.data!.probe!.map((p) => (TabItem(title: '${p.name}'))).toList();
             List<Widget> tabview = probes.map<Widget>((probe) => Column(
               children: [

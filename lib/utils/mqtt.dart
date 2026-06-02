@@ -25,7 +25,7 @@ class MqttService {
 
   Future<bool> connect() async {
     try {
-      await _client.connect(MqttConf.MQTT_USERNAME, MqttConf.MQTT_PASSWORD);
+      await _client.connect(MqttConf.MQTT_USERNAME, MqttConf.MQTT_PASSWORD).timeout(const Duration(seconds: 30));
       if (_client.connectionStatus?.state == MqttConnectionState.connected) {
         if (kDebugMode) print('Connected to MQTT broker');
         _client.updates!.listen((List<MqttReceivedMessage<MqttMessage?>>? messages) {
@@ -37,6 +37,8 @@ class MqttService {
           }
         });
         return true;
+      } else {
+        return false;
       }
     } catch (e) {
       if (kDebugMode) print('MQTT connection error: $e');

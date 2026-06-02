@@ -1,9 +1,13 @@
+import 'package:awesome_snackbar_content/awesome_snackbar_content.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:smtrack_admin/const_value.dart';
 import 'package:smtrack_admin/bloc/device/devices_bloc.dart';
 import 'package:smtrack_admin/bloc/user/users_bloc.dart';
+import 'package:smtrack_admin/utils/api.dart';
 import 'package:smtrack_admin/utils/preference.dart';
+import 'package:smtrack_admin/utils/snackbar.dart';
 import 'package:smtrack_admin/widgets/default_widget.dart';
 import 'package:smtrack_admin/widgets/home_page/device_lists.dart';
 import 'package:smtrack_admin/widgets/home_page/select_dropdown.dart';
@@ -20,6 +24,8 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
+  final api = Api();
+  final configStorage = ConfigStorage();
 
   void _showSettingsSheet(BuildContext context) {
     showModalBottomSheet(
@@ -38,6 +44,37 @@ class _HomePageState extends State<HomePage> {
                 width: 36, height: 4,
                 margin: const EdgeInsets.only(bottom: 12),
                 decoration: BoxDecoration(color: Colors.grey.shade300, borderRadius: BorderRadius.circular(99)),
+              ),
+              BlocBuilder<UsersBloc, UsersState>(
+                builder: (context, state) {
+                  return _sheetItem(context, icon: Icons.delete, title: 'ลบบัญชีผู้ใช้', iconColor: Colors.redAccent, titleColor: Colors.redAccent, 
+                    onTap: () async {
+                      showDialogConfirm(context, 'ลบบัญชี', 'ท่านต้องการลบบัญชีหรือไม่?', () async {
+                        Navigator.pop(context);
+                        loadingWidget(context);
+
+                        // ลบบัญชีและกลับไปหน้าเข้าสู่ระบบ
+                        try {
+                          await api.deleteUser(state.id);
+                          await configStorage.clearTokens();
+                          if (context.mounted) {
+                            context.read<DevicesBloc>().add(ClearDevices());
+                            context.read<UsersBloc>().add(RemoveUser());
+                            Navigator.of(context).pop();
+                            Navigator.pushNamedAndRemoveUntil(context, custom_route.Route.login, (route) => false);
+                          }
+                        } on Exception catch (e) {
+                          if (!context.mounted) return;
+                          Navigator.pop(context);
+                          if (kDebugMode) print(e.toString());
+                          if (context.mounted) {
+                            ShowSnackbar.snackbar(ContentType.failure, "ผิดพลาด", "ไม่สามารถลบบัญชีได้");
+                          }
+                        }
+                      }, primaryColor, redColor);
+                    },
+                  );
+                },
               ),
               _sheetItem(
                 context,
@@ -144,7 +181,7 @@ class _HomePageState extends State<HomePage> {
                   const TitleName(),
                   IconButton(
                     onPressed: () => _showSettingsSheet(context),
-                    icon: const Icon(Icons.settings_rounded, color: Colors.white, size: 26),
+                    icon: const Icon(Icons.menu_rounded, color: Colors.white, size: 26),
                     padding: const EdgeInsets.only(right: 8),
                   ),
                 ],

@@ -37,13 +37,13 @@ class _ValueControlState extends State<ValueControl> {
       onLongPress: () => startTimer(action),
       onLongPressUp: () => stopTimer(),
       child: Container(
-        width: 40,
-        height: 40,
+        width: 45,
+        height: 45,
         decoration: BoxDecoration(
           color: color,
           borderRadius: BorderRadius.circular(10)
         ),
-        child: Center(child: Image.asset(icon, color: Colors.white, height: 15, width: 15)),
+        child: Center(child: Image.asset(icon, color: Colors.white, height: 20, width: 20)),
       ),
     );
   } 
@@ -51,20 +51,11 @@ class _ValueControlState extends State<ValueControl> {
   @override
   Widget build(BuildContext context) {
     return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         builtButton(Colors.red, "assets/images/minus.png", widget.minus),
-        const SizedBox(width: 5),
-        Container(
-          width: 80,
-          height: 50,
-          decoration: BoxDecoration(
-            color: Colors.grey,
-            borderRadius: BorderRadius.circular(10)
-          ),
-          child: Center(child: Text(widget.isTemp? "${widget.value.toStringAsFixed(1)}°" : "${widget.value}%", style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Colors.white)),),
-        ),
-        const SizedBox(width: 5),
+        const SizedBox(width: 15),
         builtButton(Colors.green, "assets/images/plus.png", widget.add),
       ],
     );

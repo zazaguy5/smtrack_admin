@@ -10,10 +10,7 @@ const textColor1 = Color.fromRGBO(84, 84, 84, 1);
 const boxColorDark = Color.fromARGB(255, 124, 124, 124);
 const secColorDarkSub = Color.fromARGB(255, 133, 177, 255);
 const orangeColor = Color.fromRGBO(248, 194, 129, 1);
-
-const appVersion = '1.0.1';
-
-// ignore_for_file: constant_identifier_names
+const redColor = Color.fromRGBO(238, 110, 87, 1);// ignore_for_file: constant_identifier_names
 class TimerContants {
   static const Duration CONNECT_TIMEOUT = Duration(seconds: 20);
   static const Duration RECEIVE_TIMEOUT = Duration(seconds: 10);

@@ -116,6 +116,19 @@ class Api {
     }
   }
 
+  Future<bool> deleteUser(String userId) async {
+    try {
+      final Response response = await _dio.delete('/auth/user/$userId');
+      if (response.statusCode! < 400) {
+        return true;
+      } else {
+        throw Exception('Failed to delete user');
+      }
+    } on DioException catch (error) {
+      throw Exception(error);
+    }
+  }
+
   Future<bool> register(String username, String password, String display) async {
     try {
       final Response response = await _dio.post('/auth/register', data: {

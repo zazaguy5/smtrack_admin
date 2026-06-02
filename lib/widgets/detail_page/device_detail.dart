@@ -15,7 +15,7 @@ class DeviceDetail extends StatelessWidget {
         const SizedBox(height: 15),
         titleWidget("ชื่ออุปกรณ์", device),
         const SizedBox(height: 15),
-        titleWidget("ซีเรียล", serial),
+        titleWidget("เลขซีเรียล", serial),
       ], 
     );
   }

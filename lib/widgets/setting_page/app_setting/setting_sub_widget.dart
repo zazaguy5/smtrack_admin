@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:smtrack_admin/const_value.dart';
+import 'package:smtrack_admin/widgets/default_widget.dart';
 
 // สร้าง Widget หัวข้อใหญ่
 Widget buildMainTitle(String title) {
@@ -134,3 +135,70 @@ Future<TimeOfDay?> _selectTime(BuildContext context, TimeOfDay time) async {
     },
   );
 }
+
+Widget buildDayRow(BuildContext context, {required String label, required String day, required List<String> days, required bool isDairyNoti, required ValueChanged<String?> onChanged}) {
+    return SizedBox(
+    height: 30,
+      child: Row(
+        children: [
+          Icon(Icons.calendar_month, color: primaryColor, size: 26),
+          const SizedBox(width: 12),
+          Expanded(child: Text(label, style: TextStyle(color: Color(0xFF4E4E4E), fontSize: 16, fontWeight: FontWeight.w500))),
+          if (isDairyNoti)
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+              decoration: BoxDecoration(color: secondaryColor.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(20)),
+              child: Text('ทุกวัน', style: TextStyle(color: secondaryColor, fontWeight: FontWeight.bold, fontSize: 14))
+            )
+          else
+            DropdownButtonHideUnderline(
+              child: DropdownButton<String>(
+                value: day,
+                isDense: true,
+                focusColor: Colors.transparent,
+                alignment: Alignment.centerRight,
+                items: days.map((v) => DropdownMenuItem<String>(
+                  value: v,
+                  child: Text(v, style: TextStyle(color: primaryColor, fontWeight: FontWeight.w500, fontSize: 16)),
+                )).toList(),
+                onChanged: onChanged,
+                dropdownColor: Colors.white,
+                icon: Icon(Icons.arrow_drop_down_outlined, color: primaryColor, size: 25),
+                style: const TextStyle(fontSize: 16),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget buildTimeRow(BuildContext context, {required String label, required TimeOfDay? time, required bool isSwitch, required ValueChanged<TimeOfDay?> onChanged, required void Function(bool) onSwichted}) {
+    return SizedBox(
+      height: 44,
+      child: Row(
+        children: [
+          Icon(Icons.timer, color: primaryColor, size: 26),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Text(label, style: TextStyle(color: Color(0xFF4E4E4E), fontSize: 16, fontWeight: FontWeight.w500)),
+          ),
+          const SizedBox(width: 8),
+          CustomSwitch(
+            value: isSwitch,
+            onChanged: onSwichted,
+            inactiveColor: Colors.grey.shade400,
+            thumbColor: Colors.white,
+            activeColor: secondaryColor,
+          ),
+          const SizedBox(width: 8),
+          SizedBox(
+            width: 90,
+            child: Align(
+              alignment: Alignment.centerRight,
+              child: isSwitch? timePicker(context, time, onChanged) : Text('-', style: TextStyle(color: Colors.grey.shade400, fontSize: 18, fontWeight: FontWeight.w500)),
+            ),
+          ),
+        ],
+      ),
+    );
+  }

@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:smtrack_admin/const_value.dart';
 import 'package:smtrack_admin/utils/route.dart' as custom_route;
 import 'package:smtrack_admin/bloc/device/devices_bloc.dart';
-import 'package:smtrack_admin/widgets/home_page/subtitle_list.dart';
 
 class DeviceLists extends StatefulWidget {
   const DeviceLists({super.key});
@@ -66,8 +65,25 @@ class _DeviceListsState extends State<DeviceLists> {
                     ],
                   ),
                   child: ListTile(
-                    title: Text(state.devices[i].name ?? "", style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: Colors.black)),
-                    subtitle: SubtitleList(deviceInfo: state.devices[i]),
+                    title: Row(
+                      children: [
+                        Text("ชื่อเครื่อง", style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: const Color.fromARGB(255, 109, 109, 109))),
+                        const SizedBox(width: 5),
+                        SizedBox(width: MediaQuery.of(context).size.width * 0.5, child: Text(state.devices[i].name ?? "", style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: const Color.fromARGB(221, 48, 48, 48)), maxLines: 1, overflow: TextOverflow.ellipsis)),
+                      ],
+                    ),
+                    subtitle: Text("เลขซีเรียล ${state.devices[i].serial ?? "-"}" , style: TextStyle(fontWeight: FontWeight.w500, fontSize: 12, color: Colors.black54)),
+                    trailing: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [ 
+                        const SizedBox(height: 10),
+                        Stack(
+                          alignment: Alignment.center,
+                          children: [
+                            DecoratedBox(decoration: BoxDecoration(color: state.devices[i].online! ? Colors.green : Colors.red, borderRadius: BorderRadius.circular(12)), child: SizedBox(width: 55, height: 20)),
+                            Text(state.devices[i].online! ? "online" : "offline", style: TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.bold)),
+                          ],
+                        ), 
+                      ],
+                    ),
                   ),
                 ),
               );
