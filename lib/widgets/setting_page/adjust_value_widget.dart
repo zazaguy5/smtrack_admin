@@ -11,12 +11,12 @@ Widget buildMqttStatusWidget({required bool? mqttConected, required num temp, re
     return buildStatusCard(icon: Icons.wifi_off_rounded, iconColor: Colors.redAccent, title: 'เชื่อมต่อไม่สำเร็จ', subtitle: 'ไม่สามารถดึงค่าอุณหภูมิได้');
   }
 
-  final humiAdjusted = (int.parse(humiAdj.toStringAsFixed(0)) + humi).toStringAsFixed(2);
+  final humiAdjusted = (int.parse(humiAdj.toStringAsFixed(0)) + humi).toStringAsFixed(0);
   return Column(children: [
     buildValueCard(
       leftLabel: 'อุณหภูมิจริง',
       leftValue: '${temp.toStringAsFixed(2)} °C',
-      rightLabel: 'ปรับแล้ว (Adj. ${tempAdj.toStringAsFixed(1)}°)',
+      rightLabel: 'ปรับแล้ว (Adj. ${tempAdj.toStringAsFixed(2)}°)',
       rightValue: '${(double.parse(tempAdj.toString()) + temp).toStringAsFixed(2)} °C',
       color: primaryColor,
       onTap: onTempAdjTap,
@@ -24,7 +24,7 @@ Widget buildMqttStatusWidget({required bool? mqttConected, required num temp, re
     const SizedBox(height: 12),
     buildValueCard(
       leftLabel: 'ความชื้นจริง',
-      leftValue: '${humi.toStringAsFixed(2)} %',
+      leftValue: '${humi.toStringAsFixed(0)} %',
       rightLabel: 'ปรับแล้ว (Adj. ${humiAdj.toStringAsFixed(0)}%)',
       rightValue: '$humiAdjusted %',
       color: Colors.teal,
@@ -111,8 +111,8 @@ Widget buildFormField({required String label, required TextEditingController con
       controller: controller,
       validator: validator,
       decoration: decorationTxtField(),
-      keyboardType: isHumi ? const TextInputType.numberWithOptions(signed: false, decimal: false) : TextInputType.number,
-      inputFormatters: isHumi ? [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(3)] : null,
+      keyboardType: isHumi ? const TextInputType.numberWithOptions(signed: false, decimal: false) : const TextInputType.numberWithOptions(decimal: true),
+      inputFormatters: isHumi ? [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(3)] : [_RangeInputFormatter()],
     ),
   ]);
 }
@@ -137,16 +137,31 @@ Widget buildAdjButton({required String label, required String value, required Vo
 }
 
 String? validateNum(String? value) {
-  if (value == null || value.isEmpty) return 'กรุณากรอก';
-  if (int.tryParse(value) == null) return 'ตัวเลขเท่านั้น';
+  if (value == null || value.isEmpty) return 'กรุณากรอกค่า';
+  final n = double.tryParse(value);
+  if (n == null) return 'ตัวเลขเท่านั้น';
+  if (n < -40) return 'ขั้นต่ำ -40';
+  if (n > 120) return 'สูงสุด 120';
   return null;
 }
 
 String? validateHumi(String? value) {
-  if (value == null || value.isEmpty) return 'กรุณากรอก';
+  if (value == null || value.isEmpty) return 'กรุณากรอกค่า';
   final n = int.tryParse(value);
   if (n == null) return 'ตัวเลขเท่านั้น';
   if (n < 0) return 'ขั้นต่ำ 0';
   if (n > 100) return 'สูงสุด 100';
   return null;
+}
+
+class _RangeInputFormatter extends TextInputFormatter {
+  @override
+  TextEditingValue formatEditUpdate(TextEditingValue old, TextEditingValue newVal) {
+    final text = newVal.text;
+    if (text.isEmpty || text == '-') return newVal;
+
+    final regex = RegExp(r'^-?\d{0,3}(\.\d{0,2})?$');
+    if (regex.hasMatch(text)) return newVal;
+    return old;
+  }
 }

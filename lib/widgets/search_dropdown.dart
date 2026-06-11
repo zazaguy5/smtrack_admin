@@ -234,10 +234,11 @@ class SearchableDropdownState<T> extends State<CustomSearchDropdown<T>> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const SizedBox(height: 10),
         if (widget.labelText != null)
-          Text(widget.labelText!, style: widget.labelStyle),
-        const SizedBox(height: 4),
+          Padding(
+            padding: const EdgeInsets.only(top: 10, bottom: 4),
+            child: Text(widget.labelText!, style: widget.labelStyle),
+          ),
         CompositedTransformTarget(
           link: _layerLink,
           child: GestureDetector(

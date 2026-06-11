@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:smtrack_admin/const_value.dart';
 
 Widget checkboxCustom(String title, bool isCheck) {
   return Row(
@@ -23,7 +24,9 @@ Widget checkboxCustom(String title, bool isCheck) {
 InputDecoration decorationTxtField() {
   return InputDecoration(
     enabledBorder: OutlineInputBorder(borderSide: BorderSide(color: const Color.fromARGB(255, 66, 64, 68)), borderRadius: BorderRadius.circular(15)),
-    focusedBorder: OutlineInputBorder(borderSide: BorderSide(color: const Color.fromARGB(255, 143, 200, 247)), borderRadius: BorderRadius.circular(15)),
+    errorBorder: OutlineInputBorder(borderSide: BorderSide(color: redColor), borderRadius: BorderRadius.circular(15)),
+    focusedErrorBorder: OutlineInputBorder(borderSide: BorderSide(color: redColor), borderRadius: BorderRadius.circular(15)),
+    focusedBorder: OutlineInputBorder(borderSide: BorderSide(color: secColorDarkSub), borderRadius: BorderRadius.circular(15)),
     disabledBorder: OutlineInputBorder(borderSide: BorderSide(color: Color.fromRGBO(212, 212, 212, 1)), borderRadius: BorderRadius.circular(15)),
   );
 }

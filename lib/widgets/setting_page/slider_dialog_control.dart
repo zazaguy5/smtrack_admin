@@ -25,7 +25,7 @@ Future<double?> showSliderDialog(BuildContext context, {required double value, r
                 GestureDetector(
                   onTap: () async {
                     final controller = TextEditingController(
-                      text: isTemp? formatInitial(tempValue) : tempValue.toStringAsFixed(0)
+                      text: isTemp? formatInitial(tempValue) : tempValue.toStringAsFixed(2)
                     );
                     final result = await showDialog<double>(
                       context: context,
@@ -74,7 +74,7 @@ Future<double?> showSliderDialog(BuildContext context, {required double value, r
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
                       Text(
-                        isTemp ? tempValue.toStringAsFixed(1) : tempValue.toStringAsFixed(0),
+                        isTemp ? tempValue.toStringAsFixed(2) : tempValue.toStringAsFixed(0),
                         style: TextStyle(fontSize: 48, fontWeight: FontWeight.w600, color: primaryColor),
                       ),
                       Padding(
@@ -140,5 +140,5 @@ Future<double?> showSliderDialog(BuildContext context, {required double value, r
 
 String formatInitial(double v) {
   if (v == v.truncate()) return v.toInt().toString();
-  return v.toStringAsFixed(1);
+  return v.toStringAsFixed(2);
 }

@@ -29,7 +29,7 @@ class _AdjustValueWidgetState extends State<AdjustValueWidget> {
   Timer? _timeout;
 
   num tempAdj = 0, humiAdj = 0, temp = 0, humi = 0;
-  double tempDeviceMax = 100, tempDeviceMin = -60;
+  double tempDeviceMax = 120, tempDeviceMin = -40;
   double humiDeviceMax = 100, humiDeviceMin = 0;
 
   final formKey = GlobalKey<FormState>();
@@ -87,8 +87,8 @@ class _AdjustValueWidgetState extends State<AdjustValueWidget> {
   void initState() {
     super.initState();
     final p = widget.probe;
-    tempMinController.text = p.tempMin.toString();
-    tempMaxController.text = p.tempMax.toString();
+    tempMinController.text = p.tempMin!.toStringAsFixed(2);
+    tempMaxController.text = p.tempMax!.toStringAsFixed(2);
     humiMinController.text = p.humiMin.toString();
     humiMaxController.text = p.humiMax.toString();
     tempAdj = p.tempAdj ?? tempAdj;
@@ -112,7 +112,7 @@ class _AdjustValueWidgetState extends State<AdjustValueWidget> {
 
   Future<void> _onSave() async {
     loadingWidget(context);
-    if (!formKey.currentState!.validate()) return;
+    if (!formKey.currentState!.validate()) return Navigator.pop(context);
     final payload = Probe(
       tempAdj: tempAdj, tempMin: num.tryParse(tempMinController.text), tempMax: num.tryParse(tempMaxController.text),
       humiAdj: humiAdj, humiMin: num.tryParse(humiMinController.text), humiMax: num.tryParse(humiMaxController.text),

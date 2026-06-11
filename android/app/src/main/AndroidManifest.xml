@@ -4,6 +4,14 @@
     <uses-permission android:name="android.permission.INTERNET"/>
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
 
+    <!-- การขอเข้าถึงลิสรายการ WIFI -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE"/>
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
+    <!-- WIFI Scan Android 13+ -->
+    <uses-permission android:name="android.permission.NEARBY_WIFI_DEVICES"/>
+
     <application
         android:label="SM-Admin"
         android:name="${applicationName}"
