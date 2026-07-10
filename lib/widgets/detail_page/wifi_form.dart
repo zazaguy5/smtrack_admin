@@ -30,7 +30,7 @@ class _WifiFormState extends State<WifiForm> {
   TextEditingController gatewayController = TextEditingController();
   TextEditingController dnsController = TextEditingController();
   bool isDHCP = true;
-  final api = Api();
+  final api = Api.instance;
   late Future _future;
 
   List<String> wifiList = [];
@@ -134,7 +134,7 @@ class _WifiFormState extends State<WifiForm> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const SizedBox(height: 20),
+              const SizedBox(height: 5),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
@@ -156,9 +156,9 @@ class _WifiFormState extends State<WifiForm> {
                   )
                 ],
               ),
-              const SizedBox(height: 20),
+              const SizedBox(height: 10),
         
-              Text('SSID', style: TextStyle(fontSize: 22, color: Colors.black54, fontWeight: FontWeight.w600)),
+              Text('SSID', style: TextStyle(fontSize: 20, color: Colors.black54, fontWeight: FontWeight.w600)),
               Row(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
@@ -196,22 +196,14 @@ class _WifiFormState extends State<WifiForm> {
                   ),
                 ],
               ),
-              const SizedBox(height: 10),
+              const SizedBox(height: 5),
               
-              Text('WiFi Password', style: TextStyle(fontSize: 22, color: Colors.black54, fontWeight: FontWeight.w600)),
+              Text('WiFi Password', style: TextStyle(fontSize: 20, color: Colors.black54, fontWeight: FontWeight.w600)),
               TextFormField(
                 controller: passwordController,
-                validator: (value) {
-                  if (value!.isEmpty) {
-                    return 'กรุณากรอกข้อมูล';
-                  } else if (value.isEmpty && isDHCP) {
-                    return 'กรุณากรอกข้อมูล';
-                  } else {
-                    return null;
-                  }
-                },
                 obscureText: isShowPass,
                 decoration: InputDecoration(
+                  contentPadding: EdgeInsets.symmetric(horizontal: 8),
                   enabledBorder: OutlineInputBorder(borderSide: BorderSide(color: const Color.fromARGB(255, 66, 64, 68)), borderRadius: BorderRadius.circular(15)),
                   focusedBorder: OutlineInputBorder(borderSide: BorderSide(color: const Color.fromARGB(255, 143, 200, 247)), borderRadius: BorderRadius.circular(15)),
                   disabledBorder: OutlineInputBorder(borderSide: BorderSide(color: Color.fromRGBO(212, 212, 212, 1)), borderRadius: BorderRadius.circular(15)),
@@ -221,9 +213,9 @@ class _WifiFormState extends State<WifiForm> {
                   ),
                 ),
               ),
-              const SizedBox(height: 10),
+              const SizedBox(height: 5),
               
-              Text('IP Device', style: TextStyle(fontSize: 22, color: isDHCP ? Colors.black26 : Colors.black54, fontWeight: FontWeight.w600)),
+              Text('IP Device', style: TextStyle(fontSize: 20, color: isDHCP ? Colors.black26 : Colors.black54, fontWeight: FontWeight.w600)),
               TextFormField(
                 enabled: !isDHCP,
                 controller: ipController,
@@ -234,9 +226,9 @@ class _WifiFormState extends State<WifiForm> {
                 },
                 decoration: decorationTxtField(),
               ),
-              const SizedBox(height: 10),
+              const SizedBox(height: 5),
               
-              Text('Subnet', style: TextStyle(fontSize: 22, color: isDHCP ? Colors.black26 : Colors.black54, fontWeight: FontWeight.w600)),
+              Text('Subnet', style: TextStyle(fontSize: 20, color: isDHCP ? Colors.black26 : Colors.black54, fontWeight: FontWeight.w600)),
               TextFormField(
                 enabled: !isDHCP,
                 controller: subNetController,
@@ -247,9 +239,9 @@ class _WifiFormState extends State<WifiForm> {
                 },
                 decoration: decorationTxtField(),
               ),
-              const SizedBox(height: 10),
+              const SizedBox(height: 5),
               
-              Text('Mac Address', style: TextStyle(fontSize: 22, color: isDHCP ? Colors.black26 : Colors.black54, fontWeight: FontWeight.w600)),
+              Text('Mac Address', style: TextStyle(fontSize: 20, color: isDHCP ? Colors.black26 : Colors.black54, fontWeight: FontWeight.w600)),
               TextFormField(
                 enabled: !isDHCP,
                 controller: macAddressController,
@@ -260,9 +252,9 @@ class _WifiFormState extends State<WifiForm> {
                 },
                 decoration: decorationTxtField(),
               ),
-              const SizedBox(height: 10),
+              const SizedBox(height: 5),
               
-              Text('GateWay', style: TextStyle(fontSize: 22, color: isDHCP ? Colors.black26 : Colors.black54, fontWeight: FontWeight.w600)),
+              Text('GateWay', style: TextStyle(fontSize: 20, color: isDHCP ? Colors.black26 : Colors.black54, fontWeight: FontWeight.w600)),
               TextFormField(
                 enabled: !isDHCP,
                 controller: gatewayController,
@@ -273,9 +265,9 @@ class _WifiFormState extends State<WifiForm> {
                 },
                 decoration: decorationTxtField(),
               ),
-              const SizedBox(height: 10),
+              const SizedBox(height: 5),
               
-              Text('DNS', style: TextStyle(fontSize: 22, color: isDHCP ? Colors.black26 : Colors.black54, fontWeight: FontWeight.w600)),
+              Text('DNS', style: TextStyle(fontSize: 20, color: isDHCP ? Colors.black26 : Colors.black54, fontWeight: FontWeight.w600)),
               TextFormField(
                 enabled: !isDHCP,
                 controller: dnsController,
@@ -290,49 +282,53 @@ class _WifiFormState extends State<WifiForm> {
               const SizedBox(height: 20),
               InkWell(
                 onTap: () async {
-                  loadingWidget(context);
-                  if (formKey.currentState!.validate()) {
-                    if (kDebugMode) {
-                      print('Wifi name is: ${ssIdController.text}');
-                      print('Wifi Password: ${passwordController.text}');
-                      print('Machine IP: ${ipController.text}');
-                      print('Subnet: ${subNetController.text}');
-                      print('Macaddress: ${macAddressController.text}');
-                      print('Gateway: ${gatewayController.text}');
-                      print('DNS: ${dnsController.text}');
-                    }
-                    
-                    final payload = isDHCP? Config(
-                      ssid: ssIdController.text,
-                      password: passwordController.text,
-                      ip: ipController.text,
-                      subnet: subNetController.text,
-                      mac: macAddressController.text,
-                      gateway: gatewayController.text,
-                      dns: dnsController.text,
-                      dhcp: isDHCP
-                    ) : Config(
-                      ssid: ssIdController.text,
-                      password: passwordController.text
-                    );
-                    try {
-                      final result = await api.updateDeviceConfig(widget.serial, payload);
-                      if (result) {
+                  showDialogConfirm(context, 'บันทึกข้อมูล', 'ท่านต้องการบันทึกข้อมูลหรือไม่?', () async {
+                    loadingWidget(context);
+                    if (formKey.currentState!.validate()) {
+                      if (kDebugMode) {
+                        print('Wifi name is: ${ssIdController.text}');
+                        print('Wifi Password: ${passwordController.text}');
+                        print('Machine IP: ${ipController.text}');
+                        print('Subnet: ${subNetController.text}');
+                        print('Macaddress: ${macAddressController.text}');
+                        print('Gateway: ${gatewayController.text}');
+                        print('DNS: ${dnsController.text}');
+                      }
+                      
+                      final payload = isDHCP? Config(
+                        ssid: ssIdController.text,
+                        password: passwordController.text,
+                        ip: ipController.text,
+                        subnet: subNetController.text,
+                        mac: macAddressController.text,
+                        gateway: gatewayController.text,
+                        dns: dnsController.text,
+                        dhcp: isDHCP
+                      ) : Config(
+                        ssid: ssIdController.text,
+                        password: passwordController.text
+                      );
+                      try {
+                        final result = await api.updateDeviceConfig(widget.serial, payload);
+                        if (result) {
+                          if (context.mounted) {
+                            Navigator.pop(context);
+                            ShowSnackbar.snackbar(ContentType.success, "บันทึกข้อมูลสำเร็จ", "บันทึกข้อมูลสำเร็จ");
+                          }
+                        }
+                      } on Exception catch (e) {
+                        if (kDebugMode) print(e);
                         if (context.mounted) {
                           Navigator.pop(context);
-                          ShowSnackbar.snackbar(ContentType.success, "บันทึกข้อมูลสำเร็จ", "บันทึกข้อมูลสำเร็จ");
+                          ShowSnackbar.snackbar(ContentType.failure, "เกิดข้อผิดพลาด", "ไม่สามารถบันทึกข้อมูลได้");
                         }
+                      } finally {
+                        if (context.mounted) Navigator.pop(context);
                       }
-                    } on Exception catch (e) {
-                      if (kDebugMode) print(e);
-                      if (context.mounted) {
-                        Navigator.pop(context);
-                        ShowSnackbar.snackbar(ContentType.failure, "เกิดข้อผิดพลาด", "ไม่สามารถบันทึกข้อมูลได้");
-                      }
+                    } else {
+                      Navigator.pop(context);
                     }
-                  } else {
-                    Navigator.pop(context);
-                  }
+                  }, primaryColor, Color.fromRGBO(0, 191, 99, 1));
                 },
                 child: Container(
                   width: double.infinity,

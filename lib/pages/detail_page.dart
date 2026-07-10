@@ -46,15 +46,15 @@ class DeviceDetailPage extends StatelessWidget {
               ),
           
               Padding(
-                padding: const EdgeInsetsGeometry.all(20), 
+                padding: const EdgeInsetsGeometry.all(10), 
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.start,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     DeviceDetail(device: arguments['device'], serial: arguments['serial']),
-                    const SizedBox(height: 20),
-                    Text("ตั้งค่า WIFI", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: textColor1)),
                     const SizedBox(height: 10),
+                    Text("ตั้งค่า WIFI", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: textColor1)),
+                    const SizedBox(height: 5),
                     WifiForm(serial: arguments['serial']),
                   ],
                 ),

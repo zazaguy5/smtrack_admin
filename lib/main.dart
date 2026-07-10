@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -7,7 +5,6 @@ import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:smtrack_admin/bloc/device/devices_bloc.dart';
 import 'package:smtrack_admin/bloc/probe/probe_setting_bloc.dart';
 import 'package:smtrack_admin/bloc/user/users_bloc.dart';
-import 'package:smtrack_admin/utils/network.dart';
 import 'package:smtrack_admin/utils/preference.dart';
 import 'package:smtrack_admin/utils/route.dart' as custom_route;
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -22,7 +19,6 @@ void main() async {
   if (connectivityResult.contains(ConnectivityResult.none)) {
     route = "/error";
   } else {
-    HttpOverrides.global = PostHttpOverrides();
     final configStorage = ConfigStorage();
     String? token = await configStorage.getAccessToken();
     if (token == null) {

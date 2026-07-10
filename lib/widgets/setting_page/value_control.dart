@@ -37,13 +37,13 @@ class _ValueControlState extends State<ValueControl> {
       onLongPress: () => startTimer(action),
       onLongPressUp: () => stopTimer(),
       child: Container(
-        width: 45,
-        height: 45,
+        width: 40,
+        height: 40,
         decoration: BoxDecoration(
           color: color,
           borderRadius: BorderRadius.circular(10)
         ),
-        child: Center(child: Image.asset(icon, color: Colors.white, height: 20, width: 20)),
+        child: Center(child: Image.asset(icon, color: Colors.white, height: 18, width: 18)),
       ),
     );
   } 

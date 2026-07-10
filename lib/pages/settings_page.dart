@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:smtrack_admin/bloc/probe/probe_setting_bloc.dart';
-import 'package:smtrack_admin/models/devices.dart';
 import 'package:smtrack_admin/utils/api.dart';
 import 'package:smtrack_admin/utils/snackbar.dart';
 import 'package:smtrack_admin/widgets/appbar_custom.dart';
@@ -22,7 +21,7 @@ class SettingsPage extends StatefulWidget {
 
 class _SettingsPageState extends State<SettingsPage> {
   bool isSetting = true;
-  final api = Api();
+  final api = Api.instance;
   late Future _future;
 
   @override
@@ -64,7 +63,7 @@ class _SettingsPageState extends State<SettingsPage> {
                   child: Container(
                     color: Colors.white,
                     child: ListView(
-                      padding: const EdgeInsets.only(left: 20,right: 20),
+                      padding: const EdgeInsets.only(left: 10,right: 10),
                       children: isSetting ? [
                         AdjustValueWidget(probe: probe, serial: probe.sn),
                       ] : [ NotificationSetting(probe: probe), ReportSetting(probe: probe) ],

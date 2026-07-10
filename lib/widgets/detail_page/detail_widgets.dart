@@ -23,6 +23,7 @@ Widget checkboxCustom(String title, bool isCheck) {
 
 InputDecoration decorationTxtField() {
   return InputDecoration(
+    contentPadding: EdgeInsets.symmetric(horizontal: 8),
     enabledBorder: OutlineInputBorder(borderSide: BorderSide(color: const Color.fromARGB(255, 66, 64, 68)), borderRadius: BorderRadius.circular(15)),
     errorBorder: OutlineInputBorder(borderSide: BorderSide(color: redColor), borderRadius: BorderRadius.circular(15)),
     focusedErrorBorder: OutlineInputBorder(borderSide: BorderSide(color: redColor), borderRadius: BorderRadius.circular(15)),

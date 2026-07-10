@@ -27,7 +27,7 @@ class _RegisterFormState extends State<RegisterForm> {
   FocusNode passFocus = FocusNode();
   FocusNode conFocus = FocusNode();
   FocusNode accNameFocus = FocusNode();
-  final Api api = Api();
+  final api = Api.instance;
   bool isShowPass = true;
 
   // ---------- ฟังก์ชั่นจำลองสมัครบัญชี ----------

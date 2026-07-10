@@ -9,7 +9,7 @@ part 'users_event.dart';
 part 'users_state.dart';
 
 class UsersBloc extends Bloc<UsersEvent, UsersState> {
-  final api = Api();
+  final api = Api.instance;
   UsersBloc() : super(const UsersState()) {
     on<SetUser>(_onSetUser);
     on<RemoveUser>(_onRemoveUser);

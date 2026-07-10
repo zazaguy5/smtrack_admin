@@ -10,7 +10,7 @@ part 'devices_event.dart';
 part 'devices_state.dart';
 
 class DevicesBloc extends Bloc<DevicesEvent, DevicesState> {
-  final api = Api();
+  final api = Api.instance;
   DevicesBloc() : super(const DevicesState()) {
     on<GetDevices>(_getDevices);
     on<GetLegacyDevices>(_getLegacyDevices);

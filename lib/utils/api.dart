@@ -14,10 +14,7 @@ import 'package:smtrack_admin/models/legacy_device.dart';
 import 'package:smtrack_admin/utils/route.dart' as custom_route;
 
 class Api {
-  final Dio _dio = Dio();
-  final ConfigStorage _tokenStorage = ConfigStorage();
-
-  Api() {
+  Api._internal() {
     _dio.interceptors.add(InterceptorsWrapper(
       onRequest: (options, handler) async {
         final accessToken = await _tokenStorage.getAccessToken();
@@ -63,6 +60,12 @@ class Api {
       },
     ));
   }
+  static final instance = Api._internal();
+  // factory constructor: เรียก Api() ที่ไหนก็ได้ instance เดิมเสมอ
+  factory Api() => instance;
+
+  final Dio _dio = Dio();
+  final ConfigStorage _tokenStorage = ConfigStorage();
 
   Future<String?> refreshToken() async {
     try {

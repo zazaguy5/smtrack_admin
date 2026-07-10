@@ -24,7 +24,7 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-  final api = Api();
+  final api = Api.instance;
   final configStorage = ConfigStorage();
 
   void _showSettingsSheet(BuildContext context) {
@@ -134,13 +134,7 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
-  Widget _sheetItem(BuildContext context, {
-    required IconData icon,
-    required String title,
-    required VoidCallback onTap,
-    Color? iconColor,
-    Color? titleColor,
-  }) {
+  Widget _sheetItem(BuildContext context, {required IconData icon, required String title, required VoidCallback onTap, Color? iconColor, Color? titleColor}) {
     return ListTile(
       onTap: onTap,
       leading: Container(
@@ -195,7 +189,7 @@ class _HomePageState extends State<HomePage> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const SizedBox(height: 10),
+                    const SizedBox(height: 5),
                     const SelectDropdown(),
                     const SizedBox(height: 10),
                     Text(
@@ -204,7 +198,7 @@ class _HomePageState extends State<HomePage> {
                     ),
                     const SizedBox(height: 10),
                     SizedBox(
-                      height: screenSize.height * 0.5,
+                      height: screenSize.height * 0.6,
                       child: const DeviceLists(),
                     ),
                   ],

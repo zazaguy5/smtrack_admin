@@ -22,7 +22,7 @@ class _ReportSettingState extends State<ReportSetting> {
   bool firstTime = false;
   bool secondTime = false;
   bool thirdTime = false;
-  Api api = Api();
+  final api = Api.instance;
 
   @override
   void initState() {
@@ -139,35 +139,40 @@ class _ReportSettingState extends State<ReportSetting> {
               height: 50,
               child: ElevatedButton.icon(
                 onPressed: () async {
-                  loadingWidget(context);
-              
-                  final payload = Probe(
-                    notiToNormal: state.temEntryNoti,
-                    notiMobile: state.isNotification,
-                    notiDelay: state.notiDelay,
-                    notiRepeat: state.notiRepeat,
-                    firstDay: state.firstDay,
-                    secondDay: state.secondDay,
-                    thirdDay: state.thirdDay,
-                    firstTime: state.firstTime != null? "${state.firstTime!.hour.toString().padLeft(2, '0')}${state.firstTime!.minute.toString().padLeft(2, '0')}" : "OFF",
-                    secondTime: state.secondTime != null? "${state.secondTime!.hour.toString().padLeft(2, '0')}${state.secondTime!.minute.toString().padLeft(2, '0')}" : "OFF",
-                    thirdTime: state.thirdTime != null? "${state.thirdTime!.hour.toString().padLeft(2, '0')}${state.thirdTime!.minute.toString().padLeft(2, '0')}" : "OFF",
-                  );
-                  try {
-                    final result = await api.updateProbe(widget.probe.id!, payload);
-                    if (result) {
+                  showDialogConfirm(context, 'บันทึกข้อมูล', 'ท่านต้องการบันทึกข้อมูลหรือไม่?', () async {
+                    Navigator.pop(context);
+                    loadingWidget(context);
+                
+                    final payload = Probe(
+                      notiToNormal: state.temEntryNoti,
+                      notiMobile: state.isNotification,
+                      notiDelay: state.notiDelay,
+                      notiRepeat: state.notiRepeat,
+                      firstDay: state.firstDay,
+                      secondDay: state.secondDay,
+                      thirdDay: state.thirdDay,
+                      firstTime: state.firstTime != null? "${state.firstTime!.hour.toString().padLeft(2, '0')}${state.firstTime!.minute.toString().padLeft(2, '0')}" : "OFF",
+                      secondTime: state.secondTime != null? "${state.secondTime!.hour.toString().padLeft(2, '0')}${state.secondTime!.minute.toString().padLeft(2, '0')}" : "OFF",
+                      thirdTime: state.thirdTime != null? "${state.thirdTime!.hour.toString().padLeft(2, '0')}${state.thirdTime!.minute.toString().padLeft(2, '0')}" : "OFF",
+                    );
+                    try {
+                      final result = await api.updateProbe(widget.probe.id!, payload);
+                      if (result) {
+                        if (context.mounted) {
+                          Navigator.pop(context);
+                          ShowSnackbar.snackbar(ContentType.success, "บันทึกข้อมูลสำเร็จ", "บันทึกข้อมูลสำเร็จ");
+                        }
+                      }
+                    } on Exception catch (e) {
+                      if (kDebugMode) print(e);
                       if (context.mounted) {
                         Navigator.pop(context);
-                        ShowSnackbar.snackbar(ContentType.success, "บันทึกข้อมูลสำเร็จ", "บันทึกข้อมูลสำเร็จ");
+                        ShowSnackbar.snackbar(ContentType.failure, "เกิดข้อผิดพลาด", "ไม่สามารถบันทึกข้อมูลได้");
                       }
+                    } finally {
+                      if (context.mounted) Navigator.pop(context);
                     }
-                  } on Exception catch (e) {
-                    if (kDebugMode) print(e);
-                    if (context.mounted) {
-                      Navigator.pop(context);
-                      ShowSnackbar.snackbar(ContentType.failure, "เกิดข้อผิดพลาด", "ไม่สามารถบันทึกข้อมูลได้");
-                    }
-                  }
+                  }, primaryColor, Color.fromRGBO(0, 191, 99, 1));
                 },
                 icon: const Icon(Icons.save, color: Colors.white, size: 25),
                 label: Text('บันทึก', style: TextStyle(color: Colors.white, fontSize: 26, fontWeight: FontWeight.bold)),

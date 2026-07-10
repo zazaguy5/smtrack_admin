@@ -12,9 +12,9 @@ class DeviceDetail extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.start,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const SizedBox(height: 15),
+        const SizedBox(height: 5),
         titleWidget("ชื่ออุปกรณ์", device),
-        const SizedBox(height: 15),
+        const SizedBox(height: 5),
         titleWidget("เลขซีเรียล", serial),
       ], 
     );

@@ -28,7 +28,7 @@ class _InputFormState extends State<LoginForm> {
 
   // ตัวเช็คตัวเปิดมองเห็นรหัสผ่าน
   bool isShowPass = true;
-  final Api api = Api();
+  final api = Api.instance;
 
   // ------------- ฟังก์ชั่นกดแสดงรหัสผ่าน ------------
   void togglePassword() {

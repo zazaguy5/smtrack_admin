@@ -16,7 +16,7 @@ class MqttService {
     _client = MqttServerClient(MqttConf.MQTT_SERVER, 'mobile-${const Uuid().v4()}')
       ..autoReconnect = true
       ..keepAlivePeriod = 60
-      ..port = MqttConf.MQTT_PORT
+      ..port = int.parse(MqttConf.MQTT_PORT)
       ..onConnected = onConnected
       ..onDisconnected = onDisConnected
       ..connectTimeoutPeriod = 10000
