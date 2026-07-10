@@ -2,13 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:smtrack_admin/const_value.dart';
 
 Widget buildMqttStatusWidget({required bool? mqttConected, required bool isTempAdj, required bool isHumiAdj, required num temp, required num humi, required num tempAdj, required num humiAdj, VoidCallback? onTempAdjTap, VoidCallback? onHumiAdjTap}) {
-  if (mqttConected == null) {
-    return buildStatusCard(icon: Icons.wifi_find_rounded, iconColor: primaryColor, title: 'กำลังเชื่อมต่อ...', subtitle: 'กรุณารอสักครู่', trailing: const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2)));
-  }
-  if (mqttConected == false) {
-    return buildStatusCard(icon: Icons.wifi_off_rounded, iconColor: Colors.redAccent, title: 'เชื่อมต่อไม่สำเร็จ', subtitle: 'ไม่สามารถดึงค่าอุณหภูมิได้');
-  }
-
   double humiAdjusted = isHumiAdj ? double.parse(humi.toString()) + double.parse(humiAdj.toString()) : double.parse(humi.toString());
   if (humiAdjusted > 100) {
     humiAdjusted = 100;

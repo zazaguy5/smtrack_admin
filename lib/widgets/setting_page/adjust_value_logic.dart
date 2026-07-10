@@ -30,14 +30,15 @@ class _AdjustValueWidgetState extends State<AdjustValueWidget> {
   String mqttTopic = "";
   Timer? _timeout;
 
-  // ค่า Adjust ครั้งที่แล้ว
-  num tempAdj = 0, humiAdj = 0,
-  // อุณหภูมิ Real Time 
-  temp = 0, humi = 0,
-  // ค่าเก่าก่อนปรับ adjust
-  tempOld = 0, humiOld = 0;
-  // ค่า Adjust ล่าสุด
-  double tempAdjust = 0, humiAdjust = 0;
+  // ค่าที่แสดงบนหน้าจอ
+  num adjTshow = 0, adjHshow = 0;
+  // ค่า Adjust ปัจจุบันที่ผู้ใช้กรอก
+  num adjTnew = 0, adjHnew = 0;
+  // ค่าทีมาจาก API
+  num adjTold = 0, adjHold = 0;
+  // อุณหภูมิ Real Time
+  num temp = 0, humi = 0;
+
   bool isTempAdj = false, isHumiAdj = false;
   double tempDeviceMax = 120, tempDeviceMin = -40;
   double humiDeviceMax = 100, humiDeviceMin = 0;
@@ -104,8 +105,8 @@ class _AdjustValueWidgetState extends State<AdjustValueWidget> {
     tempMaxController.text = p.tempMax! == p.tempMax!.truncateToDouble() ? p.tempMax!.toInt().toString() : p.tempMax!.toStringAsFixed(2);
     humiMinController.text = p.humiMin.toString();
     humiMaxController.text = p.humiMax.toString();
-    tempAdj = p.tempAdj ?? tempAdj;
-    humiAdj = p.humiAdj ?? humiAdj;
+    adjTold = p.tempAdj ?? 0;
+    adjHold = p.humiAdj ?? 0;
     initMqTT();
   }
 
@@ -129,9 +130,14 @@ class _AdjustValueWidgetState extends State<AdjustValueWidget> {
       Navigator.pop(context);
       loadingWidget(context);
       try {
+        if (kDebugMode) {
+          print("new adjust temp: $adjTshow");
+          print("new adjust humi: $adjHshow");
+        }
+        
         final payload = Probe(
-          tempAdj: tempAdj, tempMin: num.tryParse(tempMinController.text), tempMax: num.tryParse(tempMaxController.text),
-          humiAdj: humiAdj, humiMin: num.tryParse(humiMinController.text), humiMax: num.tryParse(humiMaxController.text),
+          tempAdj: adjTshow, tempMin: num.tryParse(tempMinController.text), tempMax: num.tryParse(tempMaxController.text),
+          humiAdj: adjHshow, humiMin: num.tryParse(humiMinController.text), humiMax: num.tryParse(humiMaxController.text),
         );
         final result = await api.updateTempProbe(widget.probe.id!, payload);
         if (result) {
@@ -230,28 +236,122 @@ class _AdjustValueWidgetState extends State<AdjustValueWidget> {
           ),
           const SizedBox(height: 10),
 
-          buildMqttStatusWidget(mqttConected: mqttConected, isTempAdj: isTempAdj, isHumiAdj: isHumiAdj, temp: temp, humi: humi, tempAdj: tempAdj, humiAdj: humiAdj,
-            onTempAdjTap: () async {
-              tempOld = temp;
-              final v = await showSliderDialog(context, value: double.parse(tempAdj.toStringAsFixed(2)), min: tempDeviceMin, max: tempDeviceMax, title: 'ปรับค่าอุณหภูมิ Adjust', unit: '°C');
-              if (v != null)  {
-                setState(() { 
-                  tempAdj = v != 0? adjustParse(temp, v, tempOld) : 0; isTempAdj = true;
-                  if (kDebugMode) print("isTempAdj =  $tempAdj");
-                });
-              }
-            },
-            onHumiAdjTap: () async {
-              humiOld = humi;
-              final v = await showSliderDialog(context, value: double.parse(humiAdj.toStringAsFixed(2)), min: humiDeviceMin, max: humiDeviceMax, title: 'ปรับค่าความชื้น Adjust', unit: '%');
-              if (v != null)  {
-                setState(() {
-                  humiAdj = v != 0? adjustParse(humi, v, humiOld) : 0; isHumiAdj = true;
-                  if (kDebugMode) print("humiAdj =  $humiAdj");
-                });
-              }
-            },
-          ),
+          mqttConected == null ? 
+            buildStatusCard(icon: Icons.wifi_find_rounded, iconColor: primaryColor, title: 'กำลังเชื่อมต่อ...', subtitle: 'กรุณารอสักครู่', trailing: const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2)))
+            : mqttConected == false ? buildStatusCard(icon: Icons.wifi_off_rounded, iconColor: Colors.redAccent, title: 'เชื่อมต่อไม่สำเร็จ', subtitle: 'ไม่สามารถดึงค่าอุณหภูมิได้') :
+            Column(
+              children: [
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+                  decoration: BoxDecoration(
+                    color: primaryColor.withValues(alpha: 0.05),
+                    border: Border.all(color: primaryColor.withValues(alpha: 0.5)),
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  child: Column(
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text('อุณหภูมิจริง', style: TextStyle(fontSize: 13, color: Colors.grey.shade500)),
+                              const SizedBox(height: 4),
+                              Text("${temp.toStringAsFixed(2)} °C", style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: primaryColor)),
+                            ],
+                          ),
+
+                          Icon(Icons.arrow_forward_ios_rounded, size: 20, color: Colors.black87),
+
+                          InkWell(
+                            onTap: () async {
+                              final v = await showSliderDialog(context, value: isTempAdj? double.parse(adjTshow.toStringAsFixed(2)) : double.parse(adjTold.toStringAsFixed(2)), min: tempDeviceMin, max: tempDeviceMax, title: 'ปรับค่าอุณหภูมิ Adjust', unit: '°C');
+                              if (v != null)  {
+                                double value = adjustParse(v, adjTold);
+                                setState(() {
+                                  isTempAdj = true;
+                                  adjTshow = v;
+                                  adjTnew = value;
+                                });
+                                if (kDebugMode) {
+                                  print("adj selected: $v, calculator: $value");
+                                  print("adj new: $adjTshow");
+                                }
+                              }
+                            },
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text('หลังชดเชย', style: TextStyle(fontSize: 13, color: Colors.grey.shade500)),
+                                Text("${(isTempAdj? temp + adjTnew : temp).toStringAsFixed(2)} °C", style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: primaryColor)),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ]
+                  ),
+                ),
+                const SizedBox(height: 12),
+
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+                  decoration: BoxDecoration(
+                    color: Colors.teal.withValues(alpha: 0.05),
+                    border: Border.all(color: Colors.teal.withValues(alpha: 0.5)),
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  child: Column(
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text('ความชื้นจริง', style: TextStyle(fontSize: 13, color: Colors.grey.shade500)),
+                              const SizedBox(height: 4),
+                              Text("${humi.toStringAsFixed(2)} %", style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: Colors.teal)),
+                            ],
+                          ),
+
+                          Icon(Icons.arrow_forward_ios_rounded, size: 20, color: Colors.black87),
+
+                          InkWell(
+                            onTap: () async {
+                              final v = await showSliderDialog(context, value: isHumiAdj? double.parse(adjHshow.toStringAsFixed(2)) : double.parse(adjHold.toStringAsFixed(2)), min: humiDeviceMin, max: humiDeviceMax, title: 'ปรับค่าความชื้น Adjust', unit: '%');
+                              if (v != null)  {
+                                double value = adjustParse(v, adjHold);
+                                setState(() {
+                                  isHumiAdj = true;
+                                  adjHshow = v;
+                                  adjHnew = value;
+                                });
+                                if (kDebugMode) {
+                                  print("adj selected: $v, calculator: $value");
+                                  print("adj new: $adjHshow");
+                                }
+                              }
+                            },
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text('หลังชดเชย', style: TextStyle(fontSize: 13, color: Colors.grey.shade500)),
+                                Text("${(isHumiAdj? humi + adjHnew : humi).toStringAsFixed(2)} %", style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: Colors.teal)),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ]
+                  ),
+                ),
+              ],
+            ),
+          
           const SizedBox(height: 70),
 
           InkWell(
@@ -299,4 +399,6 @@ class _RangeInputFormatter extends TextInputFormatter {
   }
 }
 
-double adjustParse(num current, num adj, num old) => double.parse((current + adj - old).toStringAsFixed(2));
+double adjustParse(num adjNew, num adjOld) {
+  return double.parse((adjNew - adjOld).toStringAsFixed(2));
+}
