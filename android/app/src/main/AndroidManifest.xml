@@ -13,7 +13,7 @@
     <uses-permission android:name="android.permission.NEARBY_WIFI_DEVICES"/>
 
     <application
-        android:label="SM-Admin"
+        android:label="SMtrack Service"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher"
         android:usesCleartextTraffic="True">
